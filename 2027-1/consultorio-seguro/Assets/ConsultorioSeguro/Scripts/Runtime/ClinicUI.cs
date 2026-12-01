@@ -34,6 +34,10 @@ namespace ConsultorioSeguroNuevo
         readonly Color ink = new Color(.15f, .21f, .19f);
         readonly Color sage = new Color(.25f, .39f, .33f);
         readonly Color paper = new Color(.96f, .96f, .92f, .98f);
+        // Tono medio del chapado de roble (polyhaven oak_veneer_01) de las jambas, algo oscurecido para enmarcar.
+        readonly Color oak = new Color(.55f, .40f, .25f);
+        const float FrameWidth = 14;
+        const string ProjectName = "Prototipo de simulador para el manejo de Residuos Peligrosos Biológico-Infecciosos en un consultorio, enfocado a la capacitación en bioseguridad mediante un entorno 3D interactivo";
 
         public void Initialize(ClinicGame owner)
         {
@@ -62,28 +66,39 @@ namespace ConsultorioSeguroNuevo
             creditsPanel = BuildReadingPanel(shade, "Créditos y fuentes", credits).gameObject;
         }
 
+        // Tarjeta de menú dentro de un marco de roble del mismo tono que las jambas de las puertas.
+        // Devuelve la tarjeta; el marco (su padre) es lo que se muestra u oculta.
         RectTransform Card(Transform parent, string name, Vector2 size)
         {
-            var panel = Panel(name, parent, paper);
+            var frame = Panel("Marco de roble · " + name, parent, oak);
+            Position(frame, new Vector2(.5f, .5f), Vector2.zero, size + Vector2.one * 2 * FrameWidth);
+            var panel = Panel(name, frame, paper);
             Position(panel, new Vector2(.5f, .5f), Vector2.zero, size);
             return panel;
         }
+        static RectTransform FrameOf(RectTransform card) => (RectTransform)card.parent;
 
         RectTransform BuildMain(Transform parent)
         {
-            var card = Card(parent, "Inicio", new Vector2(820, 710));
-            var label = MakeText(card, "Etiqueta", "APRENDER · EXPLORAR · CUIDAR", 16, sage, TextAnchor.MiddleCenter);
-            Position(label.rectTransform, new Vector2(.5f, 1), new Vector2(0, -55), new Vector2(740, 35));
-            var title = MakeText(card, "Título", "Consultorio Seguro", 48, ink, TextAnchor.MiddleCenter);
-            Position(title.rectTransform, new Vector2(.5f, 1), new Vector2(0, -114), new Vector2(760, 80));
-            var subtitle = MakeText(card, "Introducción", "Un consultorio para practicar el manejo de residuos\nbiológico-infecciosos en cinco actividades.", 22, ink, TextAnchor.MiddleCenter);
-            Position(subtitle.rectTransform, new Vector2(.5f, 1), new Vector2(0, -199), new Vector2(730, 78));
+            var card = Card(parent, "Inicio", new Vector2(820, 800));
+            // Emblema dental del letrero de recepción, dibujado a doble resolución y teñido con la tinta del menú.
+            var emblem = new GameObject("Emblema dental", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            emblem.transform.SetParent(card, false);
+            emblem.texture = ToothEmblemShape.Render(180, 220, .08f);
+            emblem.color = ink; emblem.raycastTarget = false;
+            Position(emblem.rectTransform, new Vector2(.5f, 1), new Vector2(0, -66), new Vector2(90, 110));
+            var title = MakeText(card, "Título", ProjectName, 25, ink, TextAnchor.MiddleCenter);
+            title.lineSpacing = 1.1f;
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            Position(title.rectTransform, new Vector2(.5f, 1), new Vector2(0, -184), new Vector2(740, 136));
+            var subtitle = MakeText(card, "Introducción", "Un consultorio para practicar el manejo de residuos\nbiológico-infecciosos en cinco actividades.", 21, sage, TextAnchor.MiddleCenter);
+            Position(subtitle.rectTransform, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(730, 56));
             MakeButton(card, "Entrar al consultorio", new Vector2(0, 42), game.StartVisit);
             MakeButton(card, "Manual de controles", new Vector2(0, -31), game.OpenManual);
             MakeButton(card, "Créditos y fuentes", new Vector2(0, -104), game.OpenCredits);
             var footer = MakeText(card, "Nota educativa", "Recorre la clínica con WASD y el ratón.\nE para interactuar · Esc para pausar\n\nSimulación educativa · Casos con condiciones específicas", 18, ink, TextAnchor.MiddleCenter);
             Position(footer.rectTransform, new Vector2(.5f, 0), new Vector2(0, 104), new Vector2(730, 120));
-            return card;
+            return FrameOf(card);
         }
 
         RectTransform BuildPause(Transform parent)
@@ -100,7 +115,7 @@ namespace ConsultorioSeguroNuevo
             MakeButton(card, "Volver al inicio", new Vector2(0, -197), game.MainMenu);
             var help = MakeText(card, "Ayuda", "Esc · Reanudar", 17, ink, TextAnchor.MiddleCenter);
             Position(help.rectTransform, new Vector2(.5f, 0), new Vector2(0, 55), new Vector2(660, 35));
-            return card;
+            return FrameOf(card);
         }
 
         RectTransform BuildReadingPanel(Transform parent, string title, string body)
@@ -150,7 +165,7 @@ namespace ConsultorioSeguroNuevo
             resume.gameObject.name = "Reanudar desde ayuda";
             var note = MakeText(panel, "Desplazamiento", "Rueda del ratón para desplazarte · Esc para volver", 16, ink, TextAnchor.MiddleCenter);
             Position(note.rectTransform, new Vector2(.5f, 0), new Vector2(0, 22), new Vector2(990, 30));
-            return panel;
+            return FrameOf(panel);
         }
 
         static IEnumerable<string> ReadingSections(string body)
@@ -237,7 +252,8 @@ namespace ConsultorioSeguroNuevo
             // Desde el inicio, Volver es la única salida; Reanudar aparece al estar dentro del recorrido.
             foreach (var panel in new[] { manualPanel, creditsPanel })
             {
-                var resume = panel.transform.Find("Reanudar desde ayuda");
+                // El panel es el marco de roble; la tarjeta es su único hijo.
+                var resume = panel.transform.GetChild(0).Find("Reanudar desde ayuda");
                 if (resume) resume.gameObject.SetActive(game.HasStartedVisit);
             }
             EventSystem.current?.SetSelectedGameObject(null);
