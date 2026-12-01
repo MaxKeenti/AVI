@@ -47,6 +47,7 @@ namespace ConsultorioSeguroNuevo.Editor
             foreach (var destination in Object.FindObjectsByType<ClinicDestination>()) UpgradeBin(destination.transform);
             var game = Object.FindAnyObjectByType<ClinicGame>();
             if (game) AddForceps(game.transform);
+            AddFacadeLogos();
         }
 
         static Transform Deep(Transform root, string name) =>

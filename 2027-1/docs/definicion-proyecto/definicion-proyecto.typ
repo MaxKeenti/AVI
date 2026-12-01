@@ -35,8 +35,8 @@
   "Integrantes", // titulo_alumno
   "Secuencia", // titulo_profesorx
   "Profesora", // titulo_fecha
-  "Simuladores Virtuales", // carrera
-  "Simulación de Ambientes Virtuales", // materia
+  "OPTATIVA III: Simuladores Virtuales", // carrera
+  "Línea curricular:Simulación de Ambientes Virtuales", // materia
   "Equipo 7", // practica
   "2027 - 1", // secuencia
   integrantes, // alumnos
@@ -224,17 +224,17 @@ La clínica se sitúa en la planta baja de un edificio alto, con acceso identifi
 La distribución consta de una recepción con mostrador reconocible desde la entrada, espacio de atención al paciente y espacio de trabajo del personal. Una sala de espera con sillones, mesas auxiliares, plantas e información para pacientes deja libre la ruta hacia el pasillo central. Las cinco salas de práctica se organizan a ambos lados del pasillo, junto con una sala de personal y almacenamiento.
 
 #block(breakable: false)[
-#table(
-  columns: (auto, 1fr, 1.6fr),
-  inset: 7pt,
-  align: left,
-  table.header([*Sala*], [*Actividad*], [*Organización funcional*]),
-  [01], [Clasificación], [Charola de residuos y destinos de separación accesibles.],
-  [02], [Esterilización], [Recepción de instrumental usado, limpieza y preparación para reprocesamiento.],
-  [03], [Materiales], [Almacenamiento ordenado y reconocimiento de consumibles.],
-  [04], [Procedimientos], [Unidad dental, iluminación operatoria y charola al alcance del usuario.],
-  [05], [Radiografía], [Equipo y barreras de protección; clasificación de desechables del caso simulado.],
-)
+  #table(
+    columns: (auto, 1fr, 1.6fr),
+    inset: 7pt,
+    align: left,
+    table.header([*Sala*], [*Actividad*], [*Organización funcional*]),
+    [01], [Clasificación], [Charola de residuos y destinos de separación accesibles.],
+    [02], [Esterilización], [Recepción de instrumental usado, limpieza y preparación para reprocesamiento.],
+    [03], [Materiales], [Almacenamiento ordenado y reconocimiento de consumibles.],
+    [04], [Procedimientos], [Unidad dental, iluminación operatoria y charola al alcance del usuario.],
+    [05], [Radiografía], [Equipo y barreras de protección; clasificación de desechables del caso simulado.],
+  )
 ]
 
 Los nombres y números se colocan a altura de lectura y se orientan para guiar en ambos sentidos. Las instrucciones y el manual de cada práctica deben permanecer visibles desde el espacio de uso, sin atravesar muebles para consultarlos.
