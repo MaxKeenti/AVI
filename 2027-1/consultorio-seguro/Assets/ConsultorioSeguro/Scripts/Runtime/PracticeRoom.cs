@@ -7,7 +7,7 @@ namespace ConsultorioSeguroNuevo
     public sealed class PracticeRoom : MonoBehaviour
     {
         public int roomId;
-        public string title = "Sala de práctica";
+        public string title = "Sala de acción de simulación";
         [TextArea(3, 8)] public string instructions;
         public BoxCollider roomVolume;
         public PracticeStation[] steps = Array.Empty<PracticeStation>();

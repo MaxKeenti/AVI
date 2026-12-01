@@ -9,7 +9,7 @@ using UnityEngine;
 namespace ConsultorioSeguroNuevo.Editor
 {
     /// <summary>
-    /// Genera los recursos de las acciones de simulación: clips (.anim) y controladores (.controller)
+    /// Genera los recursos de los efectos de simulación: clips (.anim) y controladores (.controller)
     /// editables en las ventanas Animation y Animator, más los materiales de partículas e indicadores.
     /// Regenerar conserva los GUID de los recursos existentes.
     /// </summary>
@@ -92,7 +92,7 @@ namespace ConsultorioSeguroNuevo.Editor
         static void BuildPanel()
         {
             var rest = Clip("Panel_Reposo", Rot("y", (0, 0)), Pos("z", (0, 0)));
-            // Se hunde al pulsarlo y gira media vuelta: el reverso muestra «COMPLETADO» hasta reiniciar la práctica.
+            // Se hunde al pulsarlo y gira media vuelta: el reverso muestra «COMPLETADO» hasta reiniciar la acción de simulación.
             var done = Clip("Panel_Completar", Rot("y", (0, 0), (.15f, 0), (.75f, 180)),
                 Pos("z", (0, 0), (.08f, .025f), (.18f, 0)));
             Latch("Panel", "Completar", ("Reposo", rest), ("Completado", done));

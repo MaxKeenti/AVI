@@ -12,11 +12,11 @@ namespace ConsultorioSeguroNuevo
         public const string ManualText =
             "<b>RECORRIDO</b>\nW, A, S, D o flechas: caminar.\nRatón: mirar alrededor. Mayús: caminar más rápido.\nC (mantener): agacharse para revisar recipientes y superficies bajas.\nEsc: pausar; vuelve a pulsarlo para reanudar.\nM: abrir el manual de controles.\n\n" +
             "<b>INTERACCIÓN</b>\nAcércate a menos de 2,6 metros y apunta con la cruz central. Pulsa E cuando aparezca la indicación. Los instrumentos cercanos de la sala actual muestran una silueta blanca; el objeto apuntado cambia a dorado. El color solo indica dónde puedes interactuar.\n\n" +
-            "<b>LAS CINCO PRÁCTICAS</b>\n1. Clasificación de residuos.\n2. Reprocesamiento de instrumentos.\n3. Manejo de materiales.\n4. Procedimiento odontológico.\n5. Radiografía digital.\nPuedes visitarlas en cualquier orden. En cada sala, lee el objetivo de la esquina superior izquierda y realiza sus pasos. Después clasifica sus residuos.\n\n" +
+            "<b>LAS CINCO ACCIONES DE SIMULACIÓN</b>\n1. Clasificación de residuos.\n2. Reprocesamiento de instrumentos.\n3. Manejo de materiales.\n4. Procedimiento odontológico.\n5. Radiografía digital.\nPuedes visitarlas en cualquier orden. En cada sala, lee el objetivo de la esquina superior izquierda y realiza sus pasos. Después clasifica sus residuos.\n\n" +
             "<b>TOMAR, CLASIFICAR Y DEVOLVER</b>\nApunta al material y pulsa E para tomarlo. Lee las condiciones del caso. Apunta al recipiente elegido y pulsa E para depositarlo: la tapa se abre al apuntarle. Pulsa R en cualquier momento del recorrido para devolver el objeto a su lugar. La ayuda de contorno se oculta mientras llevas un objeto.\n\n" +
             "<b>PROTECCIÓN Y PUNZOCORTANTES</b>\nAntes de manipular materiales, apunta al dispensador de la sala y pulsa E para ponerte guantes; se desechan al salir. Si sueltas o lanzas un punzocortante se registra un incidente (−5): recógelo con pinzas, nunca con la mano.\n\n" +
             "<b>MANIPULAR E INSPECCIONAR</b>\nCon un objeto en mano, gira la rueda del ratón o mantén el clic derecho y arrastra para inspeccionarlo desde todos sus lados. Pulsa G para soltarlo; mantén G para lanzarlo con más fuerza. El objeto cae con gravedad y puedes tomarlo de nuevo. Sin objeto en mano, R devuelve a su lugar los materiales sueltos de la sala. En las salas, E abre o cierra los grifos.\n\n" +
-            "<b>RESULTADOS Y REPETICIÓN</b>\nCada acierto suma 10 puntos y cada error resta 5, sin puntuaciones negativas. Si te equivocas, lee la explicación: el objeto vuelve a su lugar para intentarlo de nuevo. Al terminar, puedes repetir con Esc → Reiniciar esta práctica.\n\n" +
+            "<b>RESULTADOS Y REPETICIÓN</b>\nCada acierto suma 10 puntos y cada error resta 5, sin puntuaciones negativas. Si te equivocas, lee la explicación: el objeto vuelve a su lugar para intentarlo de nuevo. Al terminar, puedes repetir con Esc → Reiniciar esta acción de simulación.\n\n" +
             "<b>MANUAL SIEMPRE DISPONIBLE</b>\nPulsa M para abrir esta guía durante el recorrido. También está disponible desde el inicio, desde la pausa o apuntando al panel de controles de cada sala y pulsando E. Usa Volver para regresar y Reanudar para seguir explorando.\n\n" +
             "<b>ALCANCE EDUCATIVO</b>\nLos casos describen condiciones concretas. Este recorrido no sustituye los procedimientos institucionales ni representa una certificación clínica. Los tiempos de equipo se abrevian en la simulación; sigue los ciclos validados y las instrucciones del fabricante en la práctica real.";
 
@@ -34,6 +34,10 @@ namespace ConsultorioSeguroNuevo
         readonly Color ink = new Color(.15f, .21f, .19f);
         readonly Color sage = new Color(.25f, .39f, .33f);
         readonly Color paper = new Color(.96f, .96f, .92f, .98f);
+        // Tono medio del chapado de roble (polyhaven oak_veneer_01) de las jambas, algo oscurecido para enmarcar.
+        readonly Color oak = new Color(.55f, .40f, .25f);
+        const float FrameWidth = 14;
+        const string ProjectName = "Prototipo de simulador para el manejo de Residuos Peligrosos Biológico-Infecciosos en un consultorio, enfocado a la capacitación en bioseguridad mediante un entorno 3D interactivo";
 
         public void Initialize(ClinicGame owner)
         {
@@ -62,28 +66,39 @@ namespace ConsultorioSeguroNuevo
             creditsPanel = BuildReadingPanel(shade, "Créditos y fuentes", credits).gameObject;
         }
 
+        // Tarjeta de menú dentro de un marco de roble del mismo tono que las jambas de las puertas.
+        // Devuelve la tarjeta; el marco (su padre) es lo que se muestra u oculta.
         RectTransform Card(Transform parent, string name, Vector2 size)
         {
-            var panel = Panel(name, parent, paper);
+            var frame = Panel("Marco de roble · " + name, parent, oak);
+            Position(frame, new Vector2(.5f, .5f), Vector2.zero, size + Vector2.one * 2 * FrameWidth);
+            var panel = Panel(name, frame, paper);
             Position(panel, new Vector2(.5f, .5f), Vector2.zero, size);
             return panel;
         }
+        static RectTransform FrameOf(RectTransform card) => (RectTransform)card.parent;
 
         RectTransform BuildMain(Transform parent)
         {
-            var card = Card(parent, "Inicio", new Vector2(820, 710));
-            var label = MakeText(card, "Etiqueta", "APRENDER · EXPLORAR · CUIDAR", 16, sage, TextAnchor.MiddleCenter);
-            Position(label.rectTransform, new Vector2(.5f, 1), new Vector2(0, -55), new Vector2(740, 35));
-            var title = MakeText(card, "Título", "Consultorio Seguro", 48, ink, TextAnchor.MiddleCenter);
-            Position(title.rectTransform, new Vector2(.5f, 1), new Vector2(0, -114), new Vector2(760, 80));
-            var subtitle = MakeText(card, "Introducción", "Un consultorio para practicar el manejo de residuos\nbiológico-infecciosos en cinco actividades.", 22, ink, TextAnchor.MiddleCenter);
-            Position(subtitle.rectTransform, new Vector2(.5f, 1), new Vector2(0, -199), new Vector2(730, 78));
+            var card = Card(parent, "Inicio", new Vector2(820, 800));
+            // Emblema dental del letrero de recepción, dibujado a doble resolución y teñido con la tinta del menú.
+            var emblem = new GameObject("Emblema dental", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            emblem.transform.SetParent(card, false);
+            emblem.texture = ToothEmblemShape.Render(180, 220, .08f);
+            emblem.color = ink; emblem.raycastTarget = false;
+            Position(emblem.rectTransform, new Vector2(.5f, 1), new Vector2(0, -66), new Vector2(90, 110));
+            var title = MakeText(card, "Título", ProjectName, 25, ink, TextAnchor.MiddleCenter);
+            title.lineSpacing = 1.1f;
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            Position(title.rectTransform, new Vector2(.5f, 1), new Vector2(0, -184), new Vector2(740, 136));
+            var subtitle = MakeText(card, "Introducción", "Un consultorio para practicar el manejo de residuos\nbiológico-infecciosos en cinco actividades.", 21, sage, TextAnchor.MiddleCenter);
+            Position(subtitle.rectTransform, new Vector2(.5f, 1), new Vector2(0, -282), new Vector2(730, 56));
             MakeButton(card, "Entrar al consultorio", new Vector2(0, 42), game.StartVisit);
             MakeButton(card, "Manual de controles", new Vector2(0, -31), game.OpenManual);
             MakeButton(card, "Créditos y fuentes", new Vector2(0, -104), game.OpenCredits);
             var footer = MakeText(card, "Nota educativa", "Recorre la clínica con WASD y el ratón.\nE para interactuar · Esc para pausar\n\nSimulación educativa · Casos con condiciones específicas", 18, ink, TextAnchor.MiddleCenter);
             Position(footer.rectTransform, new Vector2(.5f, 0), new Vector2(0, 104), new Vector2(730, 120));
-            return card;
+            return FrameOf(card);
         }
 
         RectTransform BuildPause(Transform parent)
@@ -95,12 +110,12 @@ namespace ConsultorioSeguroNuevo
             Position(progress.rectTransform, new Vector2(.5f, 1), new Vector2(0, -143), new Vector2(700, 58));
             MakeButton(card, "Reanudar", new Vector2(0, 83), game.Resume);
             MakeButton(card, "Manual de controles", new Vector2(0, 13), game.OpenManual);
-            resetButton = MakeButton(card, "Reiniciar esta práctica", new Vector2(0, -57), game.RestartCurrentRoom);
+            resetButton = MakeButton(card, "Reiniciar esta acción de simulación", new Vector2(0, -57), game.RestartCurrentRoom);
             MakeButton(card, "Créditos y fuentes", new Vector2(0, -127), game.OpenCredits);
             MakeButton(card, "Volver al inicio", new Vector2(0, -197), game.MainMenu);
             var help = MakeText(card, "Ayuda", "Esc · Reanudar", 17, ink, TextAnchor.MiddleCenter);
             Position(help.rectTransform, new Vector2(.5f, 0), new Vector2(0, 55), new Vector2(660, 35));
-            return card;
+            return FrameOf(card);
         }
 
         RectTransform BuildReadingPanel(Transform parent, string title, string body)
@@ -150,7 +165,7 @@ namespace ConsultorioSeguroNuevo
             resume.gameObject.name = "Reanudar desde ayuda";
             var note = MakeText(panel, "Desplazamiento", "Rueda del ratón para desplazarte · Esc para volver", 16, ink, TextAnchor.MiddleCenter);
             Position(note.rectTransform, new Vector2(.5f, 0), new Vector2(0, 22), new Vector2(990, 30));
-            return panel;
+            return FrameOf(panel);
         }
 
         static IEnumerable<string> ReadingSections(string body)
@@ -175,7 +190,7 @@ namespace ConsultorioSeguroNuevo
         {
             var hudRoot = new GameObject("Guía de recorrido", typeof(RectTransform)).GetComponent<RectTransform>();
             hudRoot.SetParent(root, false); Stretch(hudRoot); hud = hudRoot.gameObject;
-            var status = Panel("Práctica actual", hudRoot, new Color(.06f, .14f, .11f, .88f));
+            var status = Panel("Acción de simulación actual", hudRoot, new Color(.06f, .14f, .11f, .88f));
             Position(status, new Vector2(0, 1), new Vector2(268, -112), new Vector2(488, 178));
             roomTitle = MakeText(status, "Sala", "Bienvenido al consultorio", 23, Color.white, TextAnchor.UpperLeft);
             Position(roomTitle.rectTransform, new Vector2(0, 1), new Vector2(245, -40), new Vector2(450, 53));
@@ -232,12 +247,13 @@ namespace ConsultorioSeguroNuevo
             manualPanel.SetActive(screen == ClinicScreen.Manual);
             creditsPanel.SetActive(screen == ClinicScreen.Credits);
             resetButton.interactable = game.CurrentRoom;
-            progress.text = game.CompletedRooms + " de " + game.rooms.Length + " prácticas completadas";
+            progress.text = game.CompletedRooms + " de " + game.rooms.Length + " acciones de simulación completadas";
             if (screen == ClinicScreen.Menu) toast.SetActive(false);
             // Desde el inicio, Volver es la única salida; Reanudar aparece al estar dentro del recorrido.
             foreach (var panel in new[] { manualPanel, creditsPanel })
             {
-                var resume = panel.transform.Find("Reanudar desde ayuda");
+                // El panel es el marco de roble; la tarjeta es su único hijo.
+                var resume = panel.transform.GetChild(0).Find("Reanudar desde ayuda");
                 if (resume) resume.gameObject.SetActive(game.HasStartedVisit);
             }
             EventSystem.current?.SetSelectedGameObject(null);
@@ -268,7 +284,7 @@ namespace ConsultorioSeguroNuevo
             var room = game.CurrentRoom;
             roomTitle.text = room ? room.title : "Consultorio Seguro";
             if (!room) objective.text = "Visita recepción y explora las cinco salas.\nEsc · Pausa y manual de controles";
-            else if (room.Completed) objective.text = "Práctica completada · " + room.Score + " puntos\nEsc · Reiniciar esta práctica";
+            else if (room.Completed) objective.text = "Acción de simulación completada · " + room.Score + " puntos\nEsc · Reiniciar esta acción de simulación";
             else if (room.Busy) objective.text = "Proceso simulado en curso…\nAciertos: " + room.Correct + " · Errores: " + room.Mistakes;
             else if (!room.StepsComplete) objective.text = "Paso " + (room.NextStep + 1) + " de " + room.steps.Length + ": " + room.CurrentStep.actionText;
             else if (game.requireGloves && !game.GlovesOn && !game.HeldItem && room.Remaining > 0)

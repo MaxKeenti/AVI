@@ -129,7 +129,7 @@ El manejo adecuado de los residuos es clave para la seguridad en un consultorio,
 
 El simulador va a mostrar un consultorio muy parecido a uno real, el usuario podrá moverse por el lugar, ver los recipientes y practicar la clasificación, si se equivoca, recibirá una explicación y podrá intentarlo otra vez.
 
-Otra ventaja es que la práctica se puede repetir tantas veces como sea necesario, sin gastar materiales ni generar basura, esto hace que el simulador sirva como complemento de las clases teóricas y como preparación antes de entrar a un consultorio real.
+Otra ventaja es que la acción de simulación se puede repetir tantas veces como sea necesario, sin gastar materiales ni generar basura, esto hace que el simulador sirva como complemento de las clases teóricas y como preparación antes de entrar a un consultorio real.
 
 Además, el proyecto quiere mostrar que herramientas como los entornos 3D y la *Realidad Aumentada* pueden usarse en áreas diferentes al entretenimiento, en este caso, sirven como apoyo para enseñar bioseguridad en consultorios.
 
@@ -181,7 +181,7 @@ El prototipo se organiza alrededor de cinco acciones, cada una recrea una tarea 
 
 - *Exploración, curación o retiro de piezas dentales:* se representa un procedimiento breve para generar los residuos que le corresponden, por ejemplo, gasas con sangre, piezas dentales extraídas y material de curación. El procedimiento no se simula a detalle clínico, sirve para dar contexto al residuo.
 
-- *Manejo de equipo radiográfico:* la práctica representa una secuencia de radiografía digital: preparar sensor y barrera, representar la toma y retirar barreras. El usuario activa estaciones con mensajes y un tiempo abreviado; el brazo del equipo permanece estático y no se genera radiación. Los residuos del caso son barrera y guantes sin sangre visible, sin químicos de revelado.
+- *Manejo de equipo radiográfico:* la acción de simulación representa una secuencia de radiografía digital: preparar sensor y barrera, representar la toma y retirar barreras. El usuario activa estaciones con mensajes y un tiempo abreviado; el brazo del equipo permanece estático y no se genera radiación. Los residuos del caso son barrera y guantes sin sangre visible, sin químicos de revelado.
 
 Cada acción funciona como un escenario independiente, así, el usuario puede repetir solo la que le interese y el sistema registra sus aciertos y errores por separado.
 
@@ -209,7 +209,7 @@ El instrumental reutilizable sigue una ruta diferente: limpieza, secado, inspecc
 
 == Diseño y alcance
 
-Consultorio Seguro se desarrolla en Unity como una clínica odontológica interactiva con cinco salas de práctica. La arquitectura, el equipamiento y las actividades forman una escena editable; los recursos externos cuentan con documentación de procedencia, licencia y adaptaciones.
+Consultorio Seguro se desarrolla en Unity como una clínica odontológica interactiva con cinco salas de acciones de simulación. La arquitectura, el equipamiento y las actividades forman una escena editable; los recursos externos cuentan con documentación de procedencia, licencia y adaptaciones.
 
 El diseño visual plantea un interior contemporáneo con proporciones reales, mobiliario utilizable, materiales físicamente basados y luz natural combinada con iluminación clínica. La recepción, la sala de procedimientos y las demás áreas comparten una paleta y criterios de acabado. El estado comprobado de la implementación se registra en la sección de verificación.
 
@@ -221,7 +221,7 @@ En procedimientos y radiografía, los sillones dentales cuentan con cojines cont
 
 La clínica se sitúa en la planta baja de un edificio alto, con acceso identificable desde la banqueta. El entorno incluye edificios vecinos, calle y mobiliario urbano. Los pisos superiores son contexto exterior; la actividad educativa se desarrolla en la clínica.
 
-La distribución consta de una recepción con mostrador reconocible desde la entrada, espacio de atención al paciente y espacio de trabajo del personal. Una sala de espera con sillones, mesas auxiliares, plantas e información para pacientes deja libre la ruta hacia el pasillo central. Las cinco salas de práctica se organizan a ambos lados del pasillo, junto con una sala de personal y almacenamiento.
+La distribución consta de una recepción con mostrador reconocible desde la entrada, espacio de atención al paciente y espacio de trabajo del personal. Una sala de espera con sillones, mesas auxiliares, plantas e información para pacientes deja libre la ruta hacia el pasillo central. Las cinco salas de acciones de simulación se organizan a ambos lados del pasillo, junto con una sala de personal y almacenamiento.
 
 #block(breakable: false)[
   #table(
@@ -237,7 +237,7 @@ La distribución consta de una recepción con mostrador reconocible desde la ent
   )
 ]
 
-Los nombres y números se colocan a altura de lectura y se orientan para guiar en ambos sentidos. Las instrucciones y el manual de cada práctica deben permanecer visibles desde el espacio de uso, sin atravesar muebles para consultarlos.
+Los nombres y números se colocan a altura de lectura y se orientan para guiar en ambos sentidos. Las instrucciones y el manual de cada acción de simulación deben permanecer visibles desde el espacio de uso, sin atravesar muebles para consultarlos.
 
 == Materiales, iluminación y modelos
 
@@ -249,18 +249,18 @@ Una licencia válida no garantiza fidelidad clínica. Parte del equipo de 3D Ass
 
 == Interacción y accesibilidad
 
-El recorrido es en primera persona. Los controles usan teclado y ratón, con avisos de interacción en español. El manual está disponible desde el inicio, la pausa y cada sala, con regreso claro al contexto de origen. La puntuación ofrece retroalimentación sobre la decisión, y cada práctica puede repetirse.
+El recorrido es en primera persona. Los controles usan teclado y ratón, con avisos de interacción en español. El manual está disponible desde el inicio, la pausa y cada sala, con regreso claro al contexto de origen. La puntuación ofrece retroalimentación sobre la decisión, y cada acción de simulación puede repetirse.
 
 La asistencia visual de instrumentos utiliza un contorno blanco discreto y un contorno dorado al apuntar. Se limita a objetos cercanos de la sala actual, desaparece durante la pausa y al sostener o completar el objeto y no codifica el recipiente correcto. Su comportamiento y legibilidad se comprueban en Unity, no por la mera presencia del código.
 
-Los controles definidos son WASD o flechas para caminar, ratón para mirar, Mayús izquierda para aumentar la velocidad y E para interactuar a menos de 2,6 m. R devuelve el objeto sostenido. M abre el manual y Esc gestiona pausa y regreso. Cada acierto suma 10 puntos y cada error resta 5, con un mínimo de cero; el reinicio de la práctica está en el menú de pausa.
+Los controles definidos son WASD o flechas para caminar, ratón para mirar, Mayús izquierda para aumentar la velocidad y E para interactuar a menos de 2,6 m. R devuelve el objeto sostenido. M abre el manual y Esc gestiona pausa y regreso. Cada acierto suma 10 puntos y cada error resta 5, con un mínimo de cero; el reinicio de la acción de simulación está en el menú de pausa.
 
 La distribución definida en el constructor contiene 13 objetos y 10 pasos previos:
 
 #table(
   columns: (2fr, 1fr, 1fr),
   inset: 6pt,
-  table.header([*Práctica*], [*Pasos*], [*Objetos*]),
+  table.header([*Acción de simulación*], [*Pasos*], [*Objetos*]),
   [Clasificación], [0], [3],
   [Esterilización], [3], [2],
   [Materiales], [1], [3],
@@ -303,7 +303,7 @@ El proyecto declara Unity 6000.4.6f1, Universal Render Pipeline 17.4.0, Input Sy
 
 = Verificación y evidencias
 
-*Verificación al 5 de octubre de 2026:* Unity 6000.4.6f1 abre y compila la escena; las siete pruebas de PlayMode terminan aprobadas, sin fallos. La escena contiene 10 pasos y 13 objetos entre las cinco prácticas. El informe XML acompaña al proyecto; la ejecución documentada termina a las 22:08:56 de Ciudad de México (6 de octubre, 04:08:56 UTC).
+*Verificación al 5 de octubre de 2026:* Unity 6000.4.6f1 abre y compila la escena; las siete pruebas de PlayMode terminan aprobadas, sin fallos. La escena contiene 10 pasos y 13 objetos entre las cinco acciones de simulación. El informe XML acompaña al proyecto; la ejecución documentada termina a las 22:08:56 de Ciudad de México (6 de octubre, 04:08:56 UTC).
 
 La prueba de integración desplaza el CharacterController real desde la banqueta hasta recepción, recorre el frente y la parte posterior del registro, la espera, el pasillo, las cinco salas y el área de personal, y vuelve a salir. La interacción se comprueba mediante rayos desde la cámara a altura de ojos y los colliders de la escena. Se verifican manuales, pasos, recogida, consulta de recipientes, depósito, puntuación y regreso a los menús. Pruebas adicionales cubren errores, restitución de objetos, orden, reinicio, atajo M y restricciones del contorno.
 

@@ -4,7 +4,7 @@ namespace ConsultorioSeguroNuevo
 {
     /// <summary>
     /// Acompaña a un material suelto: polvo y sonido proporcionales al impacto, y regreso automático
-    /// si sale de su sala o cae fuera del mundo, para que la práctica nunca quede bloqueada.
+    /// si sale de su sala o cae fuera del mundo, para que la acción de simulación nunca quede bloqueada.
     /// </summary>
     [RequireComponent(typeof(ClinicItem))]
     public sealed class ItemPhysics : MonoBehaviour
@@ -32,7 +32,7 @@ namespace ConsultorioSeguroNuevo
             if (!outside) return;
             item.ReturnToPlace();
             if (game) game.ShowMessage("El material salió de la sala", item.displayName
-                + " volvió a su lugar. Los residuos se clasifican dentro de su práctica.");
+                + " volvió a su lugar. Los residuos se clasifican dentro de su acción de simulación.");
         }
 
         void OnCollisionEnter(Collision collision)

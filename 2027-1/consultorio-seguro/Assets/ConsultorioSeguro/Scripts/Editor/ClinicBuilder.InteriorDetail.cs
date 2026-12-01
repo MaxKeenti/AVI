@@ -61,7 +61,7 @@ namespace ConsultorioSeguroNuevo.Editor
             var directory=Group("Directorio junto al pasillo",root,new Vector3(-2.62f,1.61f,2.875f));
             Box("Marco del directorio",directory,Vector3.zero,new Vector3(1.46f,1.40f,.042f),dark,false,.015f);
             Box("Panel del directorio",directory,new Vector3(0,0,-.025f),new Vector3(1.40f,1.34f,.009f),white,false,.008f);
-            Text(directory,"SALAS DE PRÁCTICA",new Vector3(0,.49f,-.037f),1.23f,.18f,.093f,Ink);
+            Text(directory,"ACCIONES DE SIMULACIÓN",new Vector3(0,.49f,-.037f),1.23f,.18f,.093f,Ink);
             string[] labels={"01   Clasificación","02   Esterilización","03   Materiales","04   Procedimientos","05   Radiografía"};
             for(int i=0;i<labels.Length;i++)
             {
@@ -102,17 +102,11 @@ namespace ConsultorioSeguroNuevo.Editor
 
         static void ToothEmblem(Transform parent,Vector3 position,float scale)
         {
-            Vector2[] points={new Vector2(0,.63f),new Vector2(-.36f,.83f),new Vector2(-.68f,.58f),new Vector2(-.69f,.18f),new Vector2(-.49f,-.23f),new Vector2(-.33f,-.86f),new Vector2(-.19f,-.79f),new Vector2(0,-.22f),new Vector2(.19f,-.79f),new Vector2(.33f,-.86f),new Vector2(.49f,-.23f),new Vector2(.69f,.18f),new Vector2(.68f,.58f),new Vector2(.36f,.83f)};
             var line=new GameObject("Emblema dental original").AddComponent<LineRenderer>();line.transform.SetParent(parent,false);line.transform.localPosition=position;
             line.useWorldSpace=false;line.loop=true;line.widthMultiplier=scale*.064f;line.numCornerVertices=4;line.numCapVertices=4;line.alignment=LineAlignment.TransformZ;
             var ink=Material("Tinta de emblema",Ink,.1f);ink.shader=Shader.Find("Universal Render Pipeline/Unlit");line.sharedMaterial=ink;
-            var samples=new List<Vector3>();
-            for(int i=0;i<points.Length;i++)for(int k=0;k<8;k++)
-            {
-                float t=k/8f;Vector2 a=points[(i+points.Length-1)%points.Length],b=points[i],c=points[(i+1)%points.Length],d=points[(i+2)%points.Length];
-                Vector2 v=.5f*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
-                samples.Add(new Vector3(v.x*scale,v.y*scale,0));
-            }
+            // El contorno se comparte con el emblema de los menús (ToothEmblemShape).
+            var samples=ToothEmblemShape.Outline().Select(v=>new Vector3(v.x*scale,v.y*scale,0)).ToList();
             line.positionCount=samples.Count;line.SetPositions(samples.ToArray());line.shadowCastingMode=ShadowCastingMode.Off;
         }
 

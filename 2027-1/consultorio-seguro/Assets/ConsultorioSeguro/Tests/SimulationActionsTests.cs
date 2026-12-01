@@ -6,7 +6,7 @@ using UnityEngine.TestTools;
 
 namespace ConsultorioSeguroNuevo.Tests
 {
-    // Comprueba las cinco acciones de simulación en una sala mínima con los mismos nombres de la escena:
+    // Comprueba los cinco efectos de simulación en una sala mínima con los mismos nombres de la escena:
     // física, movimiento, partículas, efectos de manipulación y animaciones con Animator.
     public sealed class SimulationActionsTests
     {
@@ -213,7 +213,7 @@ namespace ConsultorioSeguroNuevo.Tests
             game.Deposit(wrongBin);
             Assert.IsTrue(room.Completed);
             yield return null;
-            Assert.IsTrue(LiveBurst("Partículas · Práctica completada"), "Completar la práctica lanza confeti.");
+            Assert.IsTrue(LiveBurst("Partículas · Acción de simulación completada"), "Completar la acción de simulación lanza confeti.");
         }
 
         // --- 4. Efectos de manipulación ---

@@ -202,7 +202,7 @@ namespace ConsultorioSeguroNuevo
             if (!Playing || !HeldItem || !destination || !destination.CanInteract(this)) return;
             if (destination.roomId != HeldItem.roomId)
             {
-                ShowMessage("Mantén el material en su área", "Regresa a la sala de esta práctica o pulsa R para devolver el objeto a su lugar.");
+                ShowMessage("Mantén el material en su área", "Regresa a la sala de esta acción de simulación o pulsa R para devolver el objeto a su lugar.");
                 return;
             }
             var item = HeldItem;
@@ -218,8 +218,8 @@ namespace ConsultorioSeguroNuevo
             if (correct)
             {
                 if (CurrentRoom.Completed)
-                    feedback += "\n\nPráctica completada. " + CurrentRoom.Score + " puntos. "
-                        + CompletedRooms + " de " + rooms.Length + " prácticas terminadas.";
+                    feedback += "\n\nAcción de simulación completada. " + CurrentRoom.Score + " puntos. "
+                        + CompletedRooms + " de " + rooms.Length + " acciones de simulación terminadas.";
                 ShowMessage("Clasificación correcta", item.displayName + "\n" + feedback);
             }
             else ShowMessage("Revisa la clasificación", "Destino elegido: " + WasteInformation.Label(destination.destination)
@@ -253,7 +253,7 @@ namespace ConsultorioSeguroNuevo
             if (HeldItem && HeldItem.roomId == CurrentRoom.roomId) ReturnHeld();
             CurrentRoom.ResetPractice();
             Resume();
-            ShowMessage(CurrentRoom.title, "Práctica reiniciada.\n" + CurrentRoom.instructions);
+            ShowMessage(CurrentRoom.title, "Acción de simulación reiniciada.\n" + CurrentRoom.instructions);
         }
         public void ShowMessage(string title, string body)
         {

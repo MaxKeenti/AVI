@@ -20,7 +20,7 @@ Nueva construcción, verificación actualizada el 5 de octubre de 2026. Este doc
 | --- | --- |
 | Apertura y compilación | Unity 6000.4.6f1 abre y compila la escena. También se abrió desde Unity Hub y se inspeccionó recepción en Scene View sin Play. |
 | Circulación | Recorrido automático completo: banqueta, acceso, registro frontal y posterior, espera, pasillo, cinco salas, personal, regreso y salida. |
-| Cinco prácticas | 10 pasos y 13 objetos completados mediante interacción real de la escena; puntuaciones finales comprobadas. |
+| Cinco acciones de simulación | 10 pasos y 13 objetos completados mediante interacción real de la escena; puntuaciones finales comprobadas. |
 | Menús y manual | Inicio, pausa, volver, reanudar y seis paneles de manual comprobados; desplazamiento del manual y conservación íntegra de créditos largos. Atajo M comprobado con eventos del sistema de entrada. |
 | Decisiones y repetición | Acierto, error, recuperación de pose, ausencia de puntuación duplicada, orden de pasos y reinicio de proceso comprobados en pruebas específicas. |
 | Contorno | Límite de distancia y sala; ocultamiento al pausar, sostener y completar. Captura 16 muestra blanco y dorado, 17 el objeto sostenido sin ayuda. El shader respeta profundidad; no se hizo una prueba visual exhaustiva de oclusión desde cada ángulo. |
@@ -53,7 +53,7 @@ Las adaptaciones se describen en `Documentacion/MEJORAS-VISUALES.md`, los metada
 2. Iniciar el juego y consultar manual y créditos; regresar sin perder el contexto.
 3. Caminar desde la calle hasta recepción a altura de ojos. Recorrer la zona de pacientes y el acceso del personal al mostrador.
 4. Recorrer el pasillo en ambos sentidos y cada sala. Comprobar que no es necesario atravesar mobiliario ni acercarse excesivamente a un muro para leer.
-5. En cada práctica, probar al menos una decisión errónea, completar la secuencia correcta, reiniciar y repetir. Comprobar objetos sostenidos y su restablecimiento.
+5. En cada acción de simulación, probar al menos una decisión errónea, completar la secuencia correcta, reiniciar y repetir. Comprobar objetos sostenidos y su restablecimiento.
 6. Comprobar el contorno en instrumentos pequeños: distancia, sala actual, objetivo dorado y desaparición al pausar, sostener o completar. Comprobar que no atraviese superficies opacas ni indique el destino correcto.
 7. Capturar exterior, recepción, pasillo, cada sala, sala de personal y planta. Anotar defectos pendientes y conservar el registro de Unity.
 

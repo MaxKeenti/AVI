@@ -1526,7 +1526,7 @@ GameObject:
   - component: {fileID: 5608473}
   - component: {fileID: 5608472}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4807,7 +4807,7 @@ GameObject:
   - component: {fileID: 13597675}
   - component: {fileID: 13597674}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27128,7 +27128,7 @@ GameObject:
   - component: {fileID: 74642351}
   - component: {fileID: 74642350}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37753,7 +37753,7 @@ GameObject:
   m_Component:
   - component: {fileID: 104324523}
   m_Layer: 0
-  m_Name: "PR\xC1CTICA 05"
+  m_Name: "ACCI\xD3N DE SIMULACI\xD3N 05"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64171,7 +64171,7 @@ GameObject:
   m_Component:
   - component: {fileID: 186389236}
   m_Layer: 0
-  m_Name: "PR\xC1CTICA 03"
+  m_Name: "ACCI\xD3N DE SIMULACI\xD3N 03"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101803,7 +101803,7 @@ GameObject:
   - component: {fileID: 295537120}
   - component: {fileID: 295537119}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138191,7 +138191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 404748722}
   m_Layer: 0
-  m_Name: "PR\xC1CTICA 02"
+  m_Name: "ACCI\xD3N DE SIMULACI\xD3N 02"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -142197,7 +142197,7 @@ GameObject:
   - component: {fileID: 415787808}
   - component: {fileID: 415787807}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -153020,7 +153020,7 @@ GameObject:
   - component: {fileID: 449821930}
   - component: {fileID: 449821929}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -182559,7 +182559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 547998563}
   m_Layer: 0
-  m_Name: "PR\xC1CTICA 01"
+  m_Name: "ACCI\xD3N DE SIMULACI\xD3N 01"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187238,7 +187238,7 @@ GameObject:
   - component: {fileID: 560635404}
   - component: {fileID: 560635403}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -226911,7 +226911,7 @@ GameObject:
   - component: {fileID: 678923066}
   - component: {fileID: 678923065}
   m_Layer: 0
-  m_Name: "Texto \xB7 PR\xC1CTICA 02"
+  m_Name: "Texto \xB7 ACCI\xD3N DE SIMULACI\xD3N 02"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -226956,7 +226956,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "PR\xC1CTICA 02"
+  m_text: "ACCI\xD3N DE SIMULACI\xD3N 02"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
@@ -228783,7 +228783,7 @@ GameObject:
   - component: {fileID: 684249201}
   - component: {fileID: 684249200}
   m_Layer: 0
-  m_Name: "Texto \xB7 PR\xC1CTICA 05"
+  m_Name: "Texto \xB7 ACCI\xD3N DE SIMULACI\xD3N 05"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -228828,7 +228828,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "PR\xC1CTICA 05"
+  m_text: "ACCI\xD3N DE SIMULACI\xD3N 05"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
@@ -293619,7 +293619,7 @@ MonoBehaviour:
   showOutline: 0
   stepIndex: 1
   actionText: "Realizar exploraci\xF3n simulada"
-  completionText: "La pr\xE1ctica identifica los materiales utilizados; no ense\xF1a
+  completionText: "La acci\xF3n de simulaci\xF3n identifica los materiales utilizados; no ense\xF1a
     a ejecutar una intervenci\xF3n cl\xEDnica real."
   duration: 0
   onComplete:
@@ -384350,7 +384350,7 @@ GameObject:
   - component: {fileID: 1162398316}
   - component: {fileID: 1162398315}
   m_Layer: 0
-  m_Name: "Texto \xB7 PR\xC1CTICA 01"
+  m_Name: "Texto \xB7 ACCI\xD3N DE SIMULACI\xD3N 01"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -384395,7 +384395,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "PR\xC1CTICA 01"
+  m_text: "ACCI\xD3N DE SIMULACI\xD3N 01"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
@@ -385177,7 +385177,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.85, y: 1.55, z: -7.011}
-  m_LocalScale: {x: 0.5, y: 1, z: 1}
+  m_LocalScale: {x: 1.2648, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1416157392}
@@ -397386,7 +397386,7 @@ GameObject:
   - component: {fileID: 1205384186}
   - component: {fileID: 1205384185}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -421913,7 +421913,7 @@ GameObject:
   - component: {fileID: 1282761314}
   - component: {fileID: 1282761313}
   m_Layer: 0
-  m_Name: "Texto \xB7 SALAS DE PR\xC1CTICA"
+  m_Name: "Texto \xB7 ACCIONES DE SIMULACI\xD3N"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -421958,7 +421958,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SALAS DE PR\xC1CTICA"
+  m_text: "ACCIONES DE SIMULACI\xD3N"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
@@ -422571,7 +422571,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.85, y: 1.55, z: -7.011}
-  m_LocalScale: {x: 0.5, y: 1, z: 1}
+  m_LocalScale: {x: 0.9295, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1416157392}
@@ -472823,7 +472823,7 @@ GameObject:
   - component: {fileID: 1421895081}
   - component: {fileID: 1421895080}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -519412,7 +519412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1571333543}
   m_Layer: 0
-  m_Name: "PR\xC1CTICA 04"
+  m_Name: "ACCI\xD3N DE SIMULACI\xD3N 04"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -519448,7 +519448,7 @@ GameObject:
   - component: {fileID: 1571809103}
   - component: {fileID: 1571809102}
   m_Layer: 0
-  m_Name: "Texto \xB7 PR\xC1CTICA 04"
+  m_Name: "Texto \xB7 ACCI\xD3N DE SIMULACI\xD3N 04"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -519493,7 +519493,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "PR\xC1CTICA 04"
+  m_text: "ACCI\xD3N DE SIMULACI\xD3N 04"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
@@ -671390,7 +671390,7 @@ GameObject:
   - component: {fileID: 2035728742}
   - component: {fileID: 2035728741}
   m_Layer: 0
-  m_Name: "Panel compacto de pr\xE1ctica"
+  m_Name: "Panel compacto de acci\xF3n de simulaci\xF3n"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -701074,7 +701074,7 @@ GameObject:
   - component: {fileID: 2122250843}
   - component: {fileID: 2122250842}
   m_Layer: 0
-  m_Name: "Texto \xB7 PR\xC1CTICA 03"
+  m_Name: "Texto \xB7 ACCI\xD3N DE SIMULACI\xD3N 03"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -701119,7 +701119,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "PR\xC1CTICA 03"
+  m_text: "ACCI\xD3N DE SIMULACI\xD3N 03"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}
   m_sharedMaterial: {fileID: -2611817400395581263, guid: b6eb384a5bc054b1abf69f5cd4eebfcb, type: 2}

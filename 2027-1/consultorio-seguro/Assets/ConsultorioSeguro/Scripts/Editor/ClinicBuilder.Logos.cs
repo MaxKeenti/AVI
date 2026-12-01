@@ -128,8 +128,12 @@ namespace ConsultorioSeguroNuevo.Editor
             quad.transform.SetParent(lobby, false);
             quad.transform.localPosition = position;
             quad.transform.localRotation = Quaternion.identity; // el quad mira hacia -Z: hacia la calle
-            const float height = 1.0f;
-            quad.transform.localScale = new Vector3(height * texture.width / texture.height, height, 1);
+            // 1.6 m de alto dentro del paño de 3.1 × 2.8 m. La proporción sale de la imagen original:
+            // Unity redimensiona las texturas que no son potencia de dos (549 × 945 → 512 × 1024).
+            const float height = 1.6f;
+            var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(texture));
+            importer.GetSourceTextureWidthAndHeight(out int sourceWidth, out int sourceHeight);
+            quad.transform.localScale = new Vector3(height * sourceWidth / sourceHeight, height, 1);
             var renderer = quad.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;

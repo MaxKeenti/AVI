@@ -290,8 +290,8 @@ namespace ConsultorioSeguroNuevo
             color.color = Fade(new Color(.55f, .9f, .62f, .9f), .9f, .5f);
         });
 
-        /// <summary>Confeti al completar una práctica.</summary>
-        public static ParticleSystem Confetti(Vector3 position) => Burst("Partículas · Práctica completada", position, Quaternion.Euler(-90, 0, 0), ps =>
+        /// <summary>Confeti al completar una acción de simulación.</summary>
+        public static ParticleSystem Confetti(Vector3 position) => Burst("Partículas · Acción de simulación completada", position, Quaternion.Euler(-90, 0, 0), ps =>
         {
             var main = ps.main;
             main.duration = 2.5f;
