@@ -132,7 +132,8 @@ namespace ConsultorioSeguroNuevo.Editor
                 Model("dental-practice/instrument-tray.glb",root,new Vector3(x-.72f,.94f,z+2.13f),.05f,0,false);
                 Step(root,id,0,"Recibir instrumental en recipiente cerrado","Separa punzocortantes desechables de instrumental reutilizable. El traslado se representa con un recipiente cerrado.",new Vector3(x-1.2f,1.08f,z+.9f),0);
                 Step(root,id,1,"Limpiar, secar e inspeccionar","La limpieza precede a la esterilización. Este simulador no sustituye el protocolo validado del equipo.",new Vector3(wallx-side*.45f,1.05f,z-.5f),side*90);
-                Step(root,id,2,"Empacar y comprobar el ciclo","La liberación del instrumental requiere controles del proceso y empaques íntegros. Ciclo abreviado solo para la simulación.",new Vector3(x+.57f,1.3f,z+1.70f),0,2);
+                // A la derecha del autoclave, fuera del giro de su puerta (que abre hacia la izquierda).
+                Step(root,id,2,"Empacar y comprobar el ciclo","La liberación del instrumental requiere controles del proceso y empaques íntegros. Ciclo abreviado solo para la simulación.",new Vector3(x+1.45f,1.3f,z+1.70f),0,2);
             }
             if(id==4||id==5)
             {
@@ -160,11 +161,16 @@ namespace ConsultorioSeguroNuevo.Editor
                     Step(root,id,2,"Retirar barreras después del estudio","Caso digital: sin químicos de revelado y sin sangre visible. Evalúa los materiales del caso presentado.",new Vector3(x+1.35f,1.2f,z+.6f),0);
                 }
             }
-            float binz=id==2?z-2.3f:z+1.95f;
-            Bin(root,id,WasteDestination.General,"COMUNES",new Vector3(x-1.5f,0,binz),new Color(.32f,.38f,.36f));
-            Bin(root,id,WasteDestination.RedBag,"BOLSA ROJA",new Vector3(x-.63f,0,binz),new Color(.62f,.12f,.10f));
-            Bin(root,id,WasteDestination.Sharps,"PUNZOCORTANTES",new Vector3(x+.22f,.0f,binz),new Color(.66f,.12f,.09f),true);
-            if(id==4)Bin(root,id,WasteDestination.PathologicalYellow,"PATOLÓGICOS",new Vector3(x+1.1f,0,binz),new Color(.9f,.64f,.13f));
+            // En esterilización y en las salas clínicas los recipientes van contra la pared sur (en las clínicas,
+            // bajo el letrero de la práctica, libres del sillón): se giran para que el frente mire a la sala.
+            bool clinical=id==4||id==5,south=id==2||clinical;
+            float binz=id==2?z-2.3f:clinical?z-2.5f:z+1.95f,binYaw=south?180:0;
+            // En las salas clínicas la fila se centra bajo el letrero; en las demás conserva su posición.
+            float[] binx=clinical?(id==4?new[]{-1.3f,-.43f,.43f,1.3f}:new[]{-.87f,0,.87f}):new[]{-1.5f,-.63f,.22f,1.1f};
+            Bin(root,id,WasteDestination.General,"COMUNES",new Vector3(x+binx[0],0,binz),new Color(.32f,.38f,.36f),false,binYaw);
+            Bin(root,id,WasteDestination.RedBag,"BOLSA ROJA",new Vector3(x+binx[1],0,binz),new Color(.62f,.12f,.10f),false,binYaw);
+            Bin(root,id,WasteDestination.Sharps,"PUNZOCORTANTES",new Vector3(x+binx[2],.0f,binz),new Color(.66f,.12f,.09f),true,binYaw);
+            if(id==4)Bin(root,id,WasteDestination.PathologicalYellow,"PATOLÓGICOS",new Vector3(x+binx[3],0,binz),new Color(.9f,.64f,.13f),false,binYaw);
             if(id==2)Bin(root,id,WasteDestination.Sterilization,"REPROCESAMIENTO",new Vector3(x+1.42f,0,z-.1f),new Color(.3f,.48f,.50f));
             AddItems(root,id,x,z);
         }
@@ -178,9 +184,10 @@ namespace ConsultorioSeguroNuevo.Editor
             for(int i=0;i<3;i++){Box("Casillero de personal",root,new Vector3(2.05f+i*.55f,.95f,z+2.50f),new Vector3(.53f,1.9f,.5f),sage,true,.015f);Rod("Tirador de casillero",root,new Vector3(2.05f+i*.55f,1.1f,z+2.22f),new Vector3(2.05f+i*.55f,.95f,z+2.22f),.011f,metal);}
             Sign(root,"PERSONAL","Descanso · Almacenamiento limpio",new Vector3(x,1.9f,z+2.88f),new Vector2(2.5f,.7f));
         }
-        static void Bin(Transform parent,int roomId,WasteDestination destination,string label,Vector3 pos,Color color,bool sharps=false)
+        static void Bin(Transform parent,int roomId,WasteDestination destination,string label,Vector3 pos,Color color,bool sharps=false,float yaw=0)
         {
-            var g=Group(label,parent,pos);var mat=Material("Recipiente "+label,color,.35f);
+            // El frente (rótulo y pedal) queda en -Z local; yaw lo orienta hacia el interior de la sala.
+            var g=Group(label,parent,pos);g.localRotation=Quaternion.Euler(0,yaw,0);var mat=Material("Recipiente "+label,color,.35f);
             Box("Cuerpo",g,new Vector3(0,.33f,0),new Vector3(.49f,.64f,.42f),mat,true,.04f);
             Box("Tapa",g,new Vector3(0,.67f,0),new Vector3(.515f,.065f,.445f),dark,true,.035f);
             if(sharps)Box("Abertura segura",g,new Vector3(0,.706f,0),new Vector3(.12f,.008f,.10f),dark,false,.01f);

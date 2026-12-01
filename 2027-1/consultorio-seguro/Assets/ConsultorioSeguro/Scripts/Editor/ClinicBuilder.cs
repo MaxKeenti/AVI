@@ -65,7 +65,7 @@ namespace ConsultorioSeguroNuevo.Editor
         static GameObject Cylinder(string name,Transform parent,Vector3 pos,Vector3 size,Material mat,bool solid=false)
         {var g=GameObject.CreatePrimitive(PrimitiveType.Cylinder);g.name=name;g.transform.SetParent(parent,false);g.transform.localPosition=pos;g.transform.localScale=size;g.GetComponent<Renderer>().sharedMaterial=mat;if(!solid)Object.DestroyImmediate(g.GetComponent<Collider>());return g;}
         static void Rod(string name,Transform parent,Vector3 a,Vector3 b,float radius,Material mat)
-        {var g=Cylinder(name,parent,(a+b)*.5f,new Vector3(radius*2,Vector3.Distance(a,b)*.5f,radius*2),mat);g.transform.up=(b-a).normalized;}
+        {var g=Cylinder(name,parent,(a+b)*.5f,new Vector3(radius*2,Vector3.Distance(a,b)*.5f,radius*2),mat);g.transform.up=parent.TransformDirection((b-a).normalized);} // a y b son locales al padre, aunque esté girado
         static Material Material(string name,Color color,float smooth=.35f,float metallic=0)
         {
             if(mats.TryGetValue(name,out var m))return m;
