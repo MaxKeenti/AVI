@@ -89,7 +89,7 @@ namespace ConsultorioSeguroNuevo
         {
             if (Completed) return "";
             if (game.HeldItem) return "R · Devolver el objeto que llevas";
-            if (game.CurrentRoom && !game.CurrentRoom.StepsComplete) return "Completa primero los pasos de la práctica";
+            if (game.CurrentRoom && !game.CurrentRoom.StepsComplete) return "Completa primero los pasos de la acción de simulación";
             if (game.requireGloves && !game.GlovesOn) return "Ponte guantes en el dispensador de la sala";
             if (Loose && IsSharp) return "E · Recoger con pinzas: " + displayName;
             return "E · Tomar: " + displayName;

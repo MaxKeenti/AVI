@@ -100,7 +100,7 @@ namespace ConsultorioSeguroNuevo.Editor
                     var room=root.gameObject.AddComponent<PracticeRoom>();room.roomId=i+1;room.title=names[i];room.instructions=descriptions[i];
                     var trigger=Group("Volumen de sala",root,new Vector3(x,1.5f,z)).gameObject.AddComponent<BoxCollider>();trigger.isTrigger=true;trigger.size=new Vector3(5.98f,3,5.85f);room.roomVolume=trigger;rooms.Add(room);
                     Sign(root,$"{i+1:00}  {names[i].ToUpperInvariant()}","",new Vector3(x,2.40f,z+2.855f),new Vector2(2.5f,.34f));
-                    Sign(root,$"PRÁCTICA {i+1:00}",descriptions[i],new Vector3(x,1.64f,z-2.885f),new Vector2(2.50f,.75f),180);
+                    Sign(root,$"ACCIÓN DE SIMULACIÓN {i+1:00}",descriptions[i],new Vector3(x,1.64f,z-2.885f),new Vector2(2.50f,.75f),180);
                     OutfitRoom(root,i+1,x,z,side);
                 }
                 else StaffRoom(root,x,z);
@@ -151,7 +151,7 @@ namespace ConsultorioSeguroNuevo.Editor
                 if(id==4)
                 {
                     Step(root,id,0,"Preparar el área de atención","Se representa la preparación de la superficie y de las barreras antes del procedimiento.",new Vector3(x+1.35f,1.17f,z-1.2f),0);
-                    Step(root,id,1,"Realizar exploración simulada","La práctica identifica los materiales utilizados; no enseña a ejecutar una intervención clínica real.",new Vector3(x-1.45f,1.18f,z+.40f),0);
+                    Step(root,id,1,"Realizar exploración simulada","La acción de simulación identifica los materiales utilizados; no enseña a ejecutar una intervención clínica real.",new Vector3(x-1.45f,1.18f,z+.40f),0);
                     Step(root,id,2,"Finalizar atención y separar materiales","Caso: gasa saturada de sangre, pieza extraída sin amalgama ni fijador y punzocortante desechable.",new Vector3(x+1.35f,1.2f,z+.6f),0);
                 }
                 else
@@ -162,7 +162,7 @@ namespace ConsultorioSeguroNuevo.Editor
                 }
             }
             // En esterilización y en las salas clínicas los recipientes van contra la pared sur (en las clínicas,
-            // bajo el letrero de la práctica, libres del sillón): se giran para que el frente mire a la sala.
+            // bajo el letrero de la acción de simulación, libres del sillón): se giran para que el frente mire a la sala.
             bool clinical=id==4||id==5,south=id==2||clinical;
             float binz=id==2?z-2.3f:clinical?z-2.5f:z+1.95f,binYaw=south?180:0;
             // En las salas clínicas la fila se centra bajo el letrero; en las demás conserva su posición.
@@ -199,7 +199,7 @@ namespace ConsultorioSeguroNuevo.Editor
         static PracticeStation Step(Transform parent,int roomId,int index,string action,string result,Vector3 pos,float yaw,float duration=0)
         {
             var panel=Group($"PASO {index+1} · "+action,parent,pos);panel.localRotation=Quaternion.Euler(0,yaw,0);
-            Box("Panel compacto de práctica",panel,Vector3.zero,new Vector3(.54f,.24f,.025f),white,false,.012f);
+            Box("Panel compacto de acción de simulación",panel,Vector3.zero,new Vector3(.54f,.24f,.025f),white,false,.012f);
             Text(panel,$"PASO {index+1}",new Vector3(0,.057f,-.019f),.51f,.08f,.067f,Ink);
             Text(panel,action,new Vector3(0,-.036f,-.019f),.51f,.09f,.038f,Ink);
             Rod("Pedestal del panel",parent,pos+Vector3.down*.13f,new Vector3(pos.x,.035f,pos.z),.009f,metal);

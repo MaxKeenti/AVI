@@ -21,8 +21,8 @@ Las vistas 01–11 usan cámara a 1,65 m; 12 es un corte elevado. Las vistas 13�
 - [15 pausa](15-pausa.png)
 - [16 silueta dorada](16-silueta-dorada.png)
 - [17 material en mano](17-material-en-mano.png)
-- [18 cinco practicas completadas](18-cinco-practicas-completadas.png)
+- [18 cinco acciones de simulación completadas](18-cinco-practicas-completadas.png)
 
-Inspección: recepción identificable desde acceso, rutas despejadas, materiales coherentes, equipo orientado, instrucciones sobre muros libres, contorno blanco/dorado y menús en español. La captura 18 registra cinco prácticas completadas. El refinamiento incorpora mostrador redondeado, carpintería y emblema, tapicería clara, detalles de pasillo, sillones contorneados y complementos dentales. Se corrigieron brillos artificiales y la posición del mobiliario que impedía el recorrido.
+Inspección: recepción identificable desde acceso, rutas despejadas, materiales coherentes, equipo orientado, instrucciones sobre muros libres, contorno blanco/dorado y menús en español. La captura 18 registra cinco acciones de simulación completadas. El refinamiento incorpora mostrador redondeado, carpintería y emblema, tapicería clara, detalles de pasillo, sillones contorneados y complementos dentales. Se corrigieron brillos artificiales y la posición del mobiliario que impedía el recorrido.
 
 Límites: equipo dental de geometría simplificada, iluminación global sin hornear y entorno urbano de contexto. El análisis de estas imágenes y las 7 pruebas aprobadas no equivalen a una caminata manual exhaustiva, un ensayo clínico o una medición de rendimiento.

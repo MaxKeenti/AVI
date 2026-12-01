@@ -6,7 +6,7 @@ using UnityEngine;
 namespace ConsultorioSeguroNuevo
 {
     /// <summary>
-    /// Conecta las cinco acciones de simulación con la escena guardada al iniciar el juego:
+    /// Conecta los cinco efectos de simulación con la escena guardada al iniciar el juego:
     /// física de materiales, movimiento de equipos, partículas, efectos de manipulación y animaciones.
     /// Nada se guarda en la escena: los ajustes manuales del editor se conservan.
     /// </summary>

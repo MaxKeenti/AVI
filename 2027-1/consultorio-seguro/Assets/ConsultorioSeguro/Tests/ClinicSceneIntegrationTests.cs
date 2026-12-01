@@ -189,7 +189,7 @@ namespace ConsultorioSeguroNuevo.Tests
             Vector3 staffManualPoint = staffManual.GetComponent<Collider>().bounds.center;
             player.eye.transform.rotation = Quaternion.LookRotation(staffManualPoint - player.eye.transform.position);
             game.RefreshRoom(); game.RefreshTarget();
-            Assert.IsNull(game.CurrentRoom, "El área de personal no constituye una sexta práctica.");
+            Assert.IsNull(game.CurrentRoom, "El área de personal no constituye una sexta acción de simulación.");
             ActivateTarget(staffManual);
             Assert.AreEqual(ClinicScreen.Manual, game.Screen);
             ClickVisibleButton("← Volver");

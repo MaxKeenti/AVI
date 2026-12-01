@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace ConsultorioSeguroNuevo.Editor
 {
-    // Modelos que dan sentido a las acciones de simulación. Se añaden a la escena existente sin
+    // Modelos que dan sentido a los efectos de simulación. Se añaden a la escena existente sin
     // reconstruirla, de modo que los ajustes manuales se conservan; «Crear escena nueva» también los incluye.
     public static partial class ClinicBuilder
     {

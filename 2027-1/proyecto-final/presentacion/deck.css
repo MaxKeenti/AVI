@@ -12,7 +12,7 @@
   --salvia: #406354;                  /* sage  (.25, .39, .33) */
   --papel: #f5f5eb;                   /* paper (.96, .96, .92) */
   --sombra: rgba(15, 31, 26, 0.78);   /* fondo de menús (.06, .12, .10, .78) */
-  --hud: rgba(15, 36, 28, 0.9);       /* panel «Práctica actual» (.06, .14, .11, .88) */
+  --hud: rgba(15, 36, 28, 0.9);       /* panel «Acción de simulación actual» (.06, .14, .11, .88) */
   --resalte: #c7deb8;                 /* botón resaltado (.78, .87, .72) */
   --presion: #adc999;                 /* botón presionado (.68, .79, .60) */
   --dorado: #ffb842;                  /* silueta del objeto apuntado (1, .72, .26) */
@@ -101,7 +101,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 }
 .boton.claro { background: var(--resalte); color: var(--tinta); }
 
-/* panel verde oscuro con texto blanco: el HUD «Práctica actual» */
+/* panel verde oscuro con texto blanco: el HUD «Acción de simulación actual» */
 .hud {
   background: var(--hud); color: #fff; padding: 18px 24px;
   font-size: 19px; line-height: 1.45;

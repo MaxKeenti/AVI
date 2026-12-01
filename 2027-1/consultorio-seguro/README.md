@@ -2,7 +2,7 @@
 
 Simulador educativo en español para practicar la separación de residuos y el manejo inicial del instrumental en una clínica dental. Esta versión se construye desde una escena e implementación nuevas; conserva únicamente recursos externos documentados de la biblioteca anterior.
 
-**Estado de la entrega:** escena nueva guardada, 18 capturas reales de Unity y 31 pruebas PlayMode aprobadas (7 del recorrido y las prácticas, 14 de las acciones de simulación y 10 de los modelos de simulación en la escena entregable). El recorrido completo y las cinco prácticas se comprobaron automáticamente. [ENTREGA.md](ENTREGA.md) distingue la inspección visual, la prueba en el editor y lo que sigue sin ensayarse.
+**Estado de la entrega:** escena nueva guardada, 18 capturas reales de Unity y 31 pruebas PlayMode aprobadas (7 del recorrido y las acciones de simulación, 14 de los efectos de simulación y 10 de los modelos de simulación en la escena entregable). El recorrido completo y las cinco acciones de simulación se comprobaron automáticamente. [ENTREGA.md](ENTREGA.md) distingue la inspección visual, la prueba en el editor y lo que sigue sin ensayarse.
 
 ## Abrir y explorar
 
@@ -31,7 +31,7 @@ La jerarquía separa arquitectura, techos y torre, mobiliario y equipamiento, en
 
 **Consultorio Seguro → Guardar capturas de Unity** produce imágenes de 1800 × 1125 y guarda las sondas de reflexión de las habitaciones. **Crear escena nueva** reconstruye y guarda la escena desde el constructor; sustituye los ajustes manuales de la escena actual. Para conservar una variante editada, guárdala primero con otro nombre.
 
-## Cinco prácticas
+## Cinco acciones de simulación
 
 | Sala | Propósito |
 | --- | --- |
@@ -41,21 +41,21 @@ La jerarquía separa arquitectura, techos y torre, mobiliario y equipamiento, en
 | 04 · Procedimientos | Relacionar una actividad dental simulada con los residuos generados |
 | 05 · Radiografía | Identificar barreras y residuos de la actividad radiográfica simulada |
 
-Se pueden visitar las prácticas en cualquier orden. Cada sala presenta primero sus pasos y después los objetos por clasificar. Cada acierto suma 10 puntos y cada error resta 5, con mínimo de cero. **Esc → Reiniciar esta práctica** restablece sus materiales y resultados.
+Se pueden visitar las acciones de simulación en cualquier orden. Cada sala presenta primero sus pasos y después los objetos por clasificar. Cada acierto suma 10 puntos y cada error resta 5, con mínimo de cero. **Esc → Reiniciar esta acción de simulación** restablece sus materiales y resultados.
 
 La clínica incluye recepción, espera, pasillo central, sala de personal y almacenamiento. Las actividades apoyan el aprendizaje de clasificación; no constituyen entrenamiento práctico para efectuar procedimientos en pacientes ni validan un proceso de esterilización.
 
-La escena define **13 objetos por clasificar y 10 pasos previos**, distribuidos entre las cinco prácticas. Radiografía representa preparación, toma digital y retiro de barreras mediante estaciones y mensajes; el brazo del equipo permanece estático.
+La escena define **13 objetos por clasificar y 10 pasos previos**, distribuidos entre las cinco acciones de simulación. Radiografía representa preparación, toma digital y retiro de barreras mediante estaciones y mensajes; el brazo del equipo permanece estático.
 
-## Acciones de simulación
+## Efectos de simulación
 
 Se añaden al iniciar Play desde `Scripts/Runtime/Simulacion/`; `ClinicGame` las conecta con los objetos existentes, de modo que la escena guardada y sus ajustes manuales no cambian.
 
-| Acción | Qué ocurre |
+| Efecto | Qué ocurre |
 | --- | --- |
 | Física | Los materiales tienen `Rigidbody` con masa, fricción y rebote propios (la gasa cae blanda, el vaso rebota). Con G caen o se lanzan con gravedad, chocan con mesas y piso, levantan polvo y suenan según el impacto; se pueden volver a tomar. El visitante empuja los materiales sueltos. Si uno sale de su sala, regresa a su lugar. Soltar un punzocortante es un incidente (−5) y se recoge con pinzas. |
 | Movimiento | Caminar con aceleración e inercia, balanceo de cabeza y agacharse con C. En Procedimientos el sillón pasa de sentado a reclinado y sube a altura de trabajo con el paciente; la lámpara operatoria gira su brazo sobre la boca del paciente. En Radiografía solo el brazo articulado gira hacia la cabeza del paciente. |
-| Partículas | Ciclo del autoclave (vapor por el respiradero con la puerta cerrada y nube al abrir), chorro de agua de los grifos, destellos al acertar, nube roja al rechazar, polvo al impactar y confeti al completar una práctica. |
+| Partículas | Ciclo del autoclave (vapor por el respiradero con la puerta cerrada y nube al abrir), chorro de agua de los grifos, destellos al acertar, nube roja al rechazar, polvo al impactar y confeti al completar una acción de simulación. |
 | Efectos de manipulación | Guantes del dispensador obligatorios para manipular materiales; una mano enguantada sostiene el objeto, que viaja de la mesa a la mano, se balancea y se inspecciona. Botes de pedal reales: el pedal se hunde y la tapa se abre sobre su bisagra, con la bolsa del color del destino; el material vuela en parábola hasta la boca. El contenedor rígido rojo de punzocortantes tiene abertura fija. |
 | Animaciones | Clips `.anim` y controladores `.controller` editables en las ventanas Animation y Animator: tapas, sillón y respaldo, lámpara, brazo de rayos X, puerta del autoclave y paneles de paso, que dan media vuelta y muestran «COMPLETADO». El indicador de exposición se enciende durante la toma. |
 

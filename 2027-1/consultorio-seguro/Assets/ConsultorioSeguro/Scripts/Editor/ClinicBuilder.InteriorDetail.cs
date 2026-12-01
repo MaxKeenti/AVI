@@ -61,7 +61,7 @@ namespace ConsultorioSeguroNuevo.Editor
             var directory=Group("Directorio junto al pasillo",root,new Vector3(-2.62f,1.61f,2.875f));
             Box("Marco del directorio",directory,Vector3.zero,new Vector3(1.46f,1.40f,.042f),dark,false,.015f);
             Box("Panel del directorio",directory,new Vector3(0,0,-.025f),new Vector3(1.40f,1.34f,.009f),white,false,.008f);
-            Text(directory,"SALAS DE PRÁCTICA",new Vector3(0,.49f,-.037f),1.23f,.18f,.093f,Ink);
+            Text(directory,"ACCIONES DE SIMULACIÓN",new Vector3(0,.49f,-.037f),1.23f,.18f,.093f,Ink);
             string[] labels={"01   Clasificación","02   Esterilización","03   Materiales","04   Procedimientos","05   Radiografía"};
             for(int i=0;i<labels.Length;i++)
             {
