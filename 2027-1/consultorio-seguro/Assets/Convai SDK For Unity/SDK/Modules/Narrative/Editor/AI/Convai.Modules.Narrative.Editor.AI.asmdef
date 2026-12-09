@@ -1,0 +1,23 @@
+{
+    "name": "Convai.Modules.Narrative.Editor.AI",
+    "rootNamespace": "Convai.Modules.Narrative.Editor.AI",
+    "references": [
+        "Convai.Domain",
+        "Convai.Editor",
+        "Convai.Editor.AI",
+        "Convai.Runtime",
+        "Convai.Modules.Narrative",
+        "Convai.Shared.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

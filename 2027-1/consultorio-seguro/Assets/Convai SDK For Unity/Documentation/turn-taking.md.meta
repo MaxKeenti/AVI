@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d8565dd3b169f4c2eb6357c50a92abe1
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 235621
+  packageName: NPC AI Engine - Dialog, actions, voice and lipsync - Convai
+  packageVersion: 5.0.0
+  assetPath: Assets/Convai SDK For Unity/Documentation/turn-taking.md
+  uploadId: 1061810

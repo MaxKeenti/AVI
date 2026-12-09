@@ -1,0 +1,24 @@
+{
+    "name": "Convai.Modules.LipSync.Editor",
+    "rootNamespace": "Convai.Modules.LipSync.Editor",
+    "references": [
+        "Convai.Domain",
+        "Convai.Editor",
+        "Convai.Runtime",
+        "Convai.Modules.LipSync",
+        "Convai.Shared.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

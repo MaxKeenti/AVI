@@ -1,0 +1,19 @@
+{
+    "name": "Convai.CharacterApi.Runtime",
+    "rootNamespace": "Convai.CharacterApi.Runtime",
+    "references": [
+        "Convai.Api.Transport",
+        "Convai.CharacterApi.Contracts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

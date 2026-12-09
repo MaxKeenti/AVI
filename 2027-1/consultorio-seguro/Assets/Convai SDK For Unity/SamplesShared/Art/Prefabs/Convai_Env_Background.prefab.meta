@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 58982e520efdd40128ffe0f5926101ec
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 235621
+  packageName: NPC AI Engine - Dialog, actions, voice and lipsync - Convai
+  packageVersion: 5.0.0
+  assetPath: Assets/Convai SDK For Unity/SamplesShared/Art/Prefabs/Convai_Env_Background.prefab
+  uploadId: 1061810

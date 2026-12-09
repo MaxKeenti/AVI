@@ -1,0 +1,11 @@
+{
+  "name": "convai-unity-sdk",
+  "version": "1.6.0",
+  "description": "Canonical Convai Unity SDK skill. AI Coding Setup copies and stamps this folder into .claude/skills/convai-unity-sdk for Claude or .agents/skills/convai-unity-sdk for ChatGPT desktop / Codex.",
+  "toolContracts": {
+    "16": {
+      "skillVersion": "1.6.0",
+      "inputSha256": "0a4cb6f9e35adb07fb9b92b8ff856e69faa5d9150fb87eb6e35fd0fbd4801d03"
+    }
+  }
+}

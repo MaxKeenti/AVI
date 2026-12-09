@@ -1,0 +1,32 @@
+{
+    "name": "Convai.Editor",
+    "rootNamespace": "Convai.Editor",
+    "references": [
+        "Convai.Domain",
+        "Convai.Domain.Embodiment",
+        "Convai.Shared.Unity",
+        "Convai.Modules.Narrative",
+        "Convai.Runtime",
+        "Convai.Runtime.UI",
+        "Convai.Modules.Vision",
+        "Convai.CharacterApi.Authoring",
+        "Convai.CharacterApi.Contracts",
+        "Convai.CoreApi",
+        "Convai.PlatformApi",
+        "Convai.Api.Transport",
+        "LiveKit.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,6 +1,9 @@
 {
   "dependencies": {
+    "com.unity.ai.inference": "2.6.1",
+    "com.unity.cloud.gltfast": "6.20.0",
     "com.unity.inputsystem": "1.19.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
     "com.unity.render-pipelines.universal": "17.4.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.ugui": "2.0.0",
@@ -37,7 +40,6 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0",
-    "com.unity.cloud.gltfast": "6.20.0"
+    "com.unity.modules.xr": "1.0.0"
   }
 }

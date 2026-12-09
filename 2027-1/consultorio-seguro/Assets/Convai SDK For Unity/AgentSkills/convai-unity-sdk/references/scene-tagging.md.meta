@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 958daa220dddf4a63a9017f07ee1ba7b
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 235621
+  packageName: NPC AI Engine - Dialog, actions, voice and lipsync - Convai
+  packageVersion: 5.0.0
+  assetPath: Assets/Convai SDK For Unity/AgentSkills/convai-unity-sdk/references/scene-tagging.md
+  uploadId: 1061810

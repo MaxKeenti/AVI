@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d8987c794331d48fa9d00d3ee59a2e36
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 235621
+  packageName: NPC AI Engine - Dialog, actions, voice and lipsync - Convai
+  packageVersion: 5.0.0
+  assetPath: Assets/Convai SDK For Unity/Tests/Fixtures/Profiling/Convai.Tests.Fixtures.Profiling.asmdef
+  uploadId: 1061810

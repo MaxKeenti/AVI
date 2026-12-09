@@ -1,0 +1,19 @@
+{
+    "name": "Convai.PlatformApi",
+    "rootNamespace": "Convai.PlatformApi",
+    "references": [
+        "Convai.Api.Transport",
+        "Convai.CharacterApi.Contracts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

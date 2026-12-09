@@ -1,0 +1,22 @@
+{
+    "name": "Convai.Transport.Native",
+    "rootNamespace": "Convai.Transport.Native",
+    "references": [
+        "Convai.Domain",
+        "Convai.Runtime",
+        "LiveKit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "WebGL"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ad6db6d90e396421bb62cb0ffc5846d8
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 235621
+  packageName: NPC AI Engine - Dialog, actions, voice and lipsync - Convai
+  packageVersion: 5.0.0
+  assetPath: Assets/Convai SDK For Unity/Documentation/convai-home.md
+  uploadId: 1061810

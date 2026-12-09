@@ -1,0 +1,89 @@
+using System;
+using System.Collections.Generic;
+using Convai.Domain.Models.LipSync;
+using UnityEngine;
+
+namespace Convai.Modules.LipSync
+{
+    internal static class LipSyncDefaultMappingResolver
+    {
+        private const string RegistryResourcePath = "LipSync/DefaultMaps/LipSyncDefaultMapRegistry";
+
+        private static readonly Dictionary<string, ConvaiLipSyncMapAsset> SafeDisabledMapCache =
+            new(StringComparer.Ordinal);
+
+        private static ConvaiLipSyncDefaultMapRegistry _registry;
+
+#if UNITY_INCLUDE_TESTS
+        private static ConvaiLipSyncDefaultMapRegistry _registryOverrideForTests;
+#endif
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void DomainReload()
+        {
+            _registry = null;
+            SafeDisabledMapCache.Clear();
+        }
+
+        public static ConvaiLipSyncMapAsset ResolveEffective(
+            ConvaiLipSyncMapAsset assigned,
+            LipSyncProfileId profileId,
+            out bool usedSafeDisabledFallback)
+        {
+            if (assigned != null && assigned.TargetProfileId == profileId)
+            {
+                usedSafeDisabledFallback = false;
+                return assigned;
+            }
+
+            ConvaiLipSyncMapAsset profileDefault = ResolveProfileDefault(profileId);
+            if (profileDefault != null)
+            {
+                usedSafeDisabledFallback = false;
+                return profileDefault;
+            }
+
+            usedSafeDisabledFallback = true;
+            return ResolveSafeDisabled(profileId);
+        }
+
+        public static ConvaiLipSyncMapAsset ResolveProfileDefault(LipSyncProfileId profileId)
+        {
+            ConvaiLipSyncDefaultMapRegistry registry = GetRegistry();
+            return registry != null ? registry.GetForProfile(profileId) : null;
+        }
+
+        public static ConvaiLipSyncDefaultMapRegistry GetRegistry()
+        {
+#if UNITY_INCLUDE_TESTS
+            if (_registryOverrideForTests != null) return _registryOverrideForTests;
+#endif
+            if (_registry != null) return _registry;
+
+            _registry = Resources.Load<ConvaiLipSyncDefaultMapRegistry>(RegistryResourcePath);
+            return _registry;
+        }
+
+        private static ConvaiLipSyncMapAsset ResolveSafeDisabled(LipSyncProfileId profileId)
+        {
+            if (SafeDisabledMapCache.TryGetValue(profileId.Value, out ConvaiLipSyncMapAsset cached) &&
+                cached != null) return cached;
+
+            var created = ConvaiLipSyncMapAsset.CreateSafeDisabledMap(profileId);
+            SafeDisabledMapCache[profileId.Value] = created;
+            return created;
+        }
+
+#if UNITY_INCLUDE_TESTS
+        internal static void SetRegistryOverrideForTests(ConvaiLipSyncDefaultMapRegistry registry) =>
+            _registryOverrideForTests = registry;
+
+        internal static void ClearCachesForTests()
+        {
+            _registry = null;
+            _registryOverrideForTests = null;
+            SafeDisabledMapCache.Clear();
+        }
+#endif
+    }
+}

@@ -1,0 +1,49 @@
+{
+    "name": "Convai.Tests.EditMode.AI.Pipeline",
+    "rootNamespace": "Convai.Tests.EditMode.AI.Pipeline",
+    "references": [
+        "Convai.Domain.Embodiment",
+        "Convai.Editor",
+        "Convai.Editor.AI",
+        "Convai.Editor.AI.Pipeline",
+        "Convai.Editor.Embodiment.AI",
+        "Convai.Modules.BodyAnimation",
+        "Convai.Modules.BodyAnimation.Editor.AI",
+        "Convai.Modules.BodyLanguage.Editor.AI",
+        "Convai.Modules.Emotion.Editor.AI",
+        "Convai.Modules.Gaze",
+        "Convai.Modules.Gaze.Editor.AI",
+        "Convai.Modules.LipSync.Editor.AI",
+        "Convai.Modules.Narrative.Editor.AI",
+        "Convai.PlatformApi",
+        "Convai.Runtime",
+        "Convai.Tests.EditMode.AI",
+        "Unity.Pipeline.Attributes",
+        "Unity.Pipeline"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "CONVAI_UNITY_PIPELINE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.pipeline",
+            "expression": "[0.10.0-exp.1,0.11.0-0)",
+            "define": "CONVAI_UNITY_PIPELINE"
+        }
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "noEngineReferences": false
+}

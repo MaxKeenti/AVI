@@ -1,0 +1,27 @@
+{
+    "name": "Convai.Modules.Emotion.Editor.AI",
+    "rootNamespace": "Convai.Modules.Emotion.Editor.AI",
+    "references": [
+        "Convai.Domain",
+        "Convai.Domain.Embodiment",
+        "Convai.Editor",
+        "Convai.Editor.AI",
+        "Convai.Runtime",
+        "Convai.Modules.Emotion",
+        "Convai.Modules.Emotion.Editor",
+        "Convai.Shared.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

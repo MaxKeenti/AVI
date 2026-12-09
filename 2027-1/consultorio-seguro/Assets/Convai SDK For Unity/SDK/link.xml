@@ -1,0 +1,60 @@
+<!--
+    IL2CPP Link Preservation for Convai SDK
+
+    IL2CPP code stripping keeps only code it can see being called. Everything listed here is reached
+    another way: by type name through reflection, or by Newtonsoft.Json, which creates objects and
+    reads or writes their properties through reflection. Assemblies that register themselves from a
+    RuntimeInitializeOnLoadMethod use [assembly: AlwaysLinkAssembly] in their AssemblyInfo.cs instead.
+
+    [assembly: Preserve] and [Preserve] on a type keep only the types and their default constructors,
+    not their other members. A type whose members are reached by reflection needs preserve="all" here.
+
+    Tests/EditMode/Release/LinkPreservationTests.cs checks that every entry below still matches a type
+    and that every Newtonsoft-attributed data type in a Convai assembly is covered. Platform-limited
+    and optional assemblies carry ignoreIfMissing so builds that do not contain them are unaffected.
+-->
+<linker>
+    <!-- External dependency - preserve all to avoid breaking changes -->
+    <assembly fullname="LiveKitBridge" ignoreIfMissing="1" preserve="all"/>
+
+    <!-- Transports - ConvaiManager finds the platform provider by type name and reads its static
+         Instance property by reflection. -->
+    <assembly fullname="Convai.Transport.WebGL" ignoreIfMissing="1">
+        <type fullname="Convai.Transport.WebGL.*TransportProvider" preserve="all"/>
+        <type fullname="Convai.Transport.WebGL.*Controller" preserve="all"/>
+        <type fullname="Convai.Transport.WebGL.*Factory" preserve="all"/>
+    </assembly>
+    <assembly fullname="Convai.Transport.Native" ignoreIfMissing="1">
+        <type fullname="Convai.Transport.Native.*TransportProvider" preserve="all"/>
+        <type fullname="Convai.Transport.Native.*Factory" preserve="all"/>
+    </assembly>
+
+    <!-- Narrative module -->
+    <assembly fullname="Convai.Modules.Narrative" ignoreIfMissing="1">
+        <type fullname="Convai.Modules.Narrative.ConvaiNarrativeDesignManager" preserve="all"/>
+    </assembly>
+
+    <!-- Vision module -->
+    <assembly fullname="Convai.Modules.Vision">
+        <type fullname="Convai.Modules.Vision.ConvaiVisionPublisher" preserve="all"/>
+    </assembly>
+
+    <!-- Actions system - Newtonsoft.Json creates the action command and action configuration
+         types in Convai.Runtime.Actions and reads or writes their members by reflection, which
+         the linker cannot see. Action behaviors need no entry: each action reaches its behavior
+         through a scene or prefab reference, which keeps the type. -->
+    <assembly fullname="Convai.Runtime">
+        <type fullname="Convai.Runtime.Actions.*" preserve="all"/>
+        <!-- Newtonsoft protocol payloads, inbound and outbound. -->
+        <type fullname="Convai.Runtime.Protocol.Messages.*" preserve="all"/>
+    </assembly>
+
+    <!-- REST and contract assemblies - request and response models are written and read by
+         Newtonsoft, including anonymous request bodies, so these are kept whole. -->
+    <assembly fullname="Convai.PlatformApi" preserve="all"/>
+    <assembly fullname="Convai.CoreApi" preserve="all"/>
+    <assembly fullname="Convai.CharacterApi.Contracts" preserve="all"/>
+    <assembly fullname="Convai.Shared.Unity">
+        <type fullname="Convai.Shared.Actions.*" preserve="all"/>
+    </assembly>
+</linker>

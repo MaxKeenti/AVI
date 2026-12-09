@@ -1,0 +1,27 @@
+{
+    "name": "Convai.Runtime",
+    "rootNamespace": "Convai.Runtime",
+    "references": [
+        "Convai.Domain",
+        "Convai.Domain.Embodiment",
+        "Convai.Api.Transport",
+        "Convai.CharacterApi.Contracts",
+        "Convai.CharacterApi.Runtime",
+        "Convai.CoreApi",
+        "Convai.PlatformApi",
+        "Convai.Shared.Unity",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

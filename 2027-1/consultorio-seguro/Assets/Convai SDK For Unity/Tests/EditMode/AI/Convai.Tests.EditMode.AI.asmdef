@@ -1,0 +1,52 @@
+{
+    "name": "Convai.Tests.EditMode.AI",
+    "rootNamespace": "Convai.Tests.EditMode.AI",
+    "references": [
+        "Convai.Domain",
+        "Convai.Domain.Embodiment",
+        "Convai.Editor",
+        "Convai.Editor.AI",
+        "Convai.Modules.Emotion",
+        "Convai.Modules.Emotion.Editor",
+        "Convai.Modules.Emotion.Editor.AI",
+        "Convai.Modules.Embodiment",
+        "Convai.Modules.ConversationFlow",
+        "Convai.Editor.Embodiment.AI",
+        "Convai.Editor.Embodiment",
+        "Convai.Modules.Gaze",
+        "Convai.Modules.Gaze.Editor",
+        "Convai.Modules.Gaze.Editor.AI",
+        "Convai.Modules.BodyAnimation",
+        "Convai.Modules.BodyAnimation.Editor",
+        "Convai.Modules.BodyAnimation.Editor.AI",
+        "Convai.Modules.BodyLanguage",
+        "Convai.Modules.BodyLanguage.Editor",
+        "Convai.Modules.BodyLanguage.Editor.AI",
+        "Convai.Modules.LipSync.Editor.AI",
+        "Convai.Modules.Narrative",
+        "Convai.Modules.Narrative.Editor.AI",
+        "Convai.Runtime",
+        "Convai.Runtime.UI",
+        "Convai.Shared.Unity",
+        "Convai.Tests.EditMode",
+        "Convai.Tests.Fixtures"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "noEngineReferences": false
+}

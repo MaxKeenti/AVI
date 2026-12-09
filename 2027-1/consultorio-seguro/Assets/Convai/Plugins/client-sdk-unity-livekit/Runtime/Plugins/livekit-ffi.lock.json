@@ -1,0 +1,9 @@
+{
+    "ffiTag": "livekit-ffi/v0.13.2",
+    "installed": [
+        {
+            "folder": "ffi-windows-x86_64",
+            "sha256": "000942e136deed010c85bd58a18743d5c3cc059af668084d5f4c62f5d6030270"
+        }
+    ]
+}

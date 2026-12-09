@@ -1,0 +1,164 @@
+using Convai.Domain.Embodiment.Readings;
+using Convai.Domain.Embodiment.Semantics;
+using Convai.Tests.EditMode.Fixtures;
+using Convai.Modules.BodyAnimation.Core.Policy;
+using NUnit.Framework;
+
+namespace Convai.Tests.EditMode.BodyAnimation
+{
+    /// <summary>
+    ///     Coverage for <see cref="EmotionGaitModulator" />: neutral/no-source resolves to
+    ///     exactly 1, the dominant label's taxonomy arousal drives the multiplier and stays
+    ///     clamped to the configured range, a label without arousal is a no-op, smoothing is
+    ///     monotonic and deterministic.
+    /// </summary>
+    public sealed class EmotionGaitModulatorTests
+    {
+        private const float Dt = 1f / 60f;
+        private const float DefaultRange = 0.15f;
+
+        private static EmotionStateFrame Reading(string label, float score) =>
+            EmotionFrames.Scored((label, score));
+
+        [Test]
+        public void Neutral_ResolvesToExactlyOne()
+        {
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(EmotionStateFrame.Neutral, DefaultRange);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void NeutralLabelExplicit_ResolvesToExactlyOne()
+        {
+            EmotionStateFrame reading = Reading("neutral", 1f);
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void ZeroScore_ResolvesToExactlyOne()
+        {
+            EmotionStateFrame reading = Reading("joy", 0f);
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void LabelWithNeutralDimensions_ResolvesToExactlyOne()
+        {
+            EmotionStateFrame reading = Reading("some-unmapped-label", 1f);
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void CustomLabel_UsesItsTaxonomyArousal()
+        {
+            EmotionStateFrame reading = EmotionFrames.Scored(
+                new[] { new EmotionDimensions(0f, 1f, 0f, 0f) }, ("elated", 1f));
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.EqualTo(1f + DefaultRange).Within(1e-5f));
+        }
+
+        [Test]
+        public void HighArousalEmotion_IncreasesMultiplierAboveOne()
+        {
+            EmotionStateFrame reading = Reading("surprise", 1f); // highest-arousal taxonomy entry
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.GreaterThan(1f));
+            Assert.That(target, Is.LessThanOrEqualTo(1f + DefaultRange));
+        }
+
+        [Test]
+        public void LowArousalEmotion_DecreasesMultiplierBelowOne()
+        {
+            EmotionStateFrame reading = Reading("sadness", 1f); // negative-arousal taxonomy entry
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, DefaultRange);
+            Assert.That(target, Is.LessThan(1f));
+            Assert.That(target, Is.GreaterThanOrEqualTo(1f - DefaultRange));
+        }
+
+        [Test]
+        public void ZeroRange_AlwaysResolvesToExactlyOne()
+        {
+            EmotionStateFrame reading = Reading("surprise", 1f);
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, 0f);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void RangeAboveConfiguredMax_IsClampedToAbsoluteBound()
+        {
+            const float absoluteMaxRange = 0.3f;
+            EmotionStateFrame reading = Reading("surprise", 1f); // maximal-magnitude arousal (0.85)
+
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, 999f);
+
+            Assert.That(target, Is.LessThanOrEqualTo(1f + absoluteMaxRange),
+                "an out-of-range Range input must never push the multiplier past the absolute clamp");
+            Assert.That(target, Is.GreaterThanOrEqualTo(1f - absoluteMaxRange));
+        }
+
+        [Test]
+        public void NegativeRange_ClampsToZero_ResolvesToOne()
+        {
+            EmotionStateFrame reading = Reading("anger", 1f);
+            float target = EmotionGaitModulator.ResolveTargetMultiplier(reading, -1f);
+            Assert.That(target, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void Tick_SmoothsMonotonicallyTowardTarget()
+        {
+            var modulator = new EmotionGaitModulator();
+            EmotionStateFrame excited = Reading("surprise", 1f);
+            float expectedTarget = EmotionGaitModulator.ResolveTargetMultiplier(excited, DefaultRange);
+
+            float previous = modulator.Current; // starts at 1
+            bool everIncreased = false;
+            for (int i = 0; i < 180; i++) // 3s at 60Hz — well past the ~1s smoothing time
+            {
+                float current = modulator.Tick(in excited, DefaultRange, Dt);
+                Assert.That(current, Is.GreaterThanOrEqualTo(previous - 0.0001f),
+                    "the smoothed multiplier must never move backward while easing toward a higher target");
+                if (current > previous) everIncreased = true;
+                previous = current;
+            }
+
+            Assert.IsTrue(everIncreased);
+            Assert.That(modulator.Current, Is.EqualTo(expectedTarget).Within(0.01f),
+                "after several smoothing windows the multiplier must have settled near the target");
+        }
+
+        [Test]
+        public void Reset_ReturnsToNeutral()
+        {
+            var modulator = new EmotionGaitModulator();
+            EmotionStateFrame excited = Reading("surprise", 1f);
+            for (int i = 0; i < 60; i++)
+                modulator.Tick(in excited, DefaultRange, Dt);
+            Assert.That(modulator.Current, Is.Not.EqualTo(1f));
+
+            modulator.Reset();
+
+            Assert.That(modulator.Current, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void SameInputSequence_ProducesIdenticalResults_Deterministic()
+        {
+            var a = new EmotionGaitModulator();
+            var b = new EmotionGaitModulator();
+            EmotionStateFrame joy = Reading("joy", 0.8f);
+            EmotionStateFrame sadness = Reading("sadness", 0.5f);
+
+            for (int i = 0; i < 240; i++)
+            {
+                EmotionStateFrame reading = (i % 2 == 0) ? joy : sadness;
+                float resultA = a.Tick(in reading, DefaultRange, Dt);
+                float resultB = b.Tick(in reading, DefaultRange, Dt);
+                Assert.That(resultA, Is.EqualTo(resultB));
+            }
+        }
+    }
+}
