@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultorio Seguro — Recorrido por el simulador</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  .encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .encabezado .duracion { font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); white-space: nowrap; }
+  .pantalla { position: relative; align-self: center; width: 1040px; background: #000; cursor: pointer; }
+  .pantalla video { display: block; width: 100%; aspect-ratio: 920 / 516; }
+  .avance { height: 6px; background: var(--linea); cursor: pointer; }
+  .avance i { display: block; height: 100%; width: 0; background: var(--salvia); }
+  .sonido {
+    position: absolute; right: 16px; bottom: 16px; padding: 10px 16px;
+    background: var(--hud); color: #fff; font-size: 17px;
+  }
+  .sonido[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="scaler">
+  <div class="slide">
+    <div class="tarjeta">
+      <div class="encabezado">
+        <h2 class="titulo" style="margin-bottom:18px;">Recorrido por el simulador</h2>
+        <span class="duracion">Video · 7:08</span>
+      </div>
+      <div class="pantalla">
+        <video src="media/recorrido-simulador.mp4" poster="media/recorrido-simulador.jpg" preload="metadata" playsinline></video>
+        <div class="sonido" hidden>Clic para activar el sonido</div>
+      </div>
+      <div class="avance" style="width:1040px;align-self:center;"><i></i></div>
+    </div>
+  </div>
+</div>
+<script src="slides.js"></script>
+<script src="chrome.js"></script>
+<script src="slide.js"></script>
+<script src="anim.js"></script>
+<script>
+  /* El video se reproduce al llegar a la diapositiva y se pausa al salir.
+     Sin controles nativos: la barra espaciadora y las flechas siguen
+     moviendo el deck. Clic en el video: activa el sonido o pausa/reanuda;
+     clic en la barra: salta a ese punto. */
+  (function () {
+    var video = document.querySelector('.pantalla video');
+    var aviso = document.querySelector('.sonido');
+    var barra = document.querySelector('.avance');
+    var relleno = barra.querySelector('i');
+    if (/[?&]imprimir\b/.test(location.search)) return;
+
+    function reproducir() {
+      video.muted = false;
+      video.play().catch(function () {
+        // Sin interacción previa el navegador solo permite reproducir en silencio.
+        video.muted = true;
+        aviso.hidden = false;
+        video.play().catch(function () {});
+      });
+    }
+
+    video.parentNode.addEventListener('click', function () {
+      if (video.muted) { video.muted = false; aviso.hidden = true; if (video.paused) video.play(); }
+      else if (video.paused) video.play();
+      else video.pause();
+    });
+
+    barra.addEventListener('click', function (e) {
+      if (!video.duration) return;
+      var r = barra.getBoundingClientRect();
+      video.currentTime = video.duration * (e.clientX - r.left) / r.width;
+    });
+
+    video.addEventListener('timeupdate', function () {
+      if (video.duration) relleno.style.width = (100 * video.currentTime / video.duration) + '%';
+    });
+
+    window.addEventListener('message', function (e) {
+      if (!e.data) return;
+      if (e.data.type === 'vr-deck-active') reproducir();
+      else if (e.data.type === 'vr-deck-inactive') video.pause();
+    });
+
+    if (window.parent === window) reproducir();
+  })();
+</script>
+</body>
+</html>

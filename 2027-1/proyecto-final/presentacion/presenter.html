@@ -134,6 +134,7 @@
     f.dataset.src = SLIDES[i].file;
     f.dataset.index = i;
     f.setAttribute('title', 'Diapositiva ' + (i + 1));
+    f.setAttribute('allow', 'autoplay; fullscreen');
     stage.appendChild(f);
     frames.push(f);
   }
