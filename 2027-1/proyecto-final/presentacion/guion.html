@@ -85,7 +85,7 @@
     opacity:0;pointer-events:none;transition:opacity .25s;
   }
   #top.show{opacity:1;pointer-events:auto;}
-  .p1{--pcol:var(--salvia);} .p2{--pcol:#4d7a80;} .p3{--pcol:#525c5c;} .p4{--pcol:#9e1f1a;} .p5{--pcol:var(--dorado);}
+  .p1{--pcol:var(--salvia);} .p2{--pcol:#4d7a80;} .p3{--pcol:#525c5c;} .p4{--pcol:#9e1f1a;} .p5{--pcol:var(--dorado);} .p6{--pcol:#7a5c3e;}
 </style>
 </head>
 <body>
@@ -102,12 +102,13 @@
     <h2>División por participantes</h2>
     <div class="split">
       <a href="#p1" class="p1"><span class="pn">1</span><span><span class="pt">Presentación, problema y público</span><br><span class="pr"></span></span></a>
-      <a href="#p2" class="p2"><span class="pn">2</span><span><span class="pt">Tecnología, funciones y acciones de simulación</span><br><span class="pr"></span></span></a>
-      <a href="#p3" class="p3"><span class="pn">3</span><span><span class="pt">Arquitectura</span><br><span class="pr"></span></span></a>
-      <a href="#p4" class="p4"><span class="pn">4</span><span><span class="pt">ODS: salud y educación</span><br><span class="pr"></span></span></a>
-      <a href="#p5" class="p5"><span class="pn">5</span><span><span class="pt">ODS: trabajo y residuos; cierre</span><br><span class="pr"></span></span></a>
+      <a href="#p2" class="p2"><span class="pn">2</span><span><span class="pt">Tecnología y funciones</span><br><span class="pr"></span></span></a>
+      <a href="#p3" class="p3"><span class="pn">3</span><span><span class="pt">Acciones de simulación y realismo</span><br><span class="pr"></span></span></a>
+      <a href="#p4" class="p4"><span class="pn">4</span><span><span class="pt">Arquitectura</span><br><span class="pr"></span></span></a>
+      <a href="#p5" class="p5"><span class="pn">5</span><span><span class="pt">ODS: salud y educación</span><br><span class="pr"></span></span></a>
+      <a href="#p6" class="p6"><span class="pn">6</span><span><span class="pt">ODS: trabajo y residuos; cierre</span><br><span class="pr"></span></span></a>
     </div>
-    <p class="note">Asignen un integrante a cada participante. <b>Integrantes:</b> Alatorre Fuentes Eduardo · Cruz Cruz Guillermo · Flores Roa Jorge Alejandro · González Calzada Maximiliano · Neri Mondragón Mónica · Soto Soto Héctor. Son seis integrantes y cinco turnos: quien no tenga turno puede controlar el deck y moderar las preguntas al final. &nbsp; <b>Duración estimada:</b> ~11 min (unos 2 min por participante).</p>
+    <p class="note">Asignen un integrante a cada participante. <b>Integrantes:</b> Alatorre Fuentes Eduardo · Cruz Cruz Guillermo · Flores Roa Jorge Alejandro · González Calzada Maximiliano · Neri Mondragón Mónica · Soto Soto Héctor. Seis integrantes, seis turnos: quien no esté hablando controla el deck y todos atienden las preguntas al final. &nbsp; <b>Duración estimada:</b> ~12 min (unos 2 min por participante).</p>
   </section>
 
   <!-- ============ PARTICIPANTE 1 ============ -->
@@ -139,13 +140,13 @@
 
   <!-- ============ PARTICIPANTE 2 ============ -->
   <section class="part p2" id="p2">
-    <div class="part-head"><span class="tag">Participante 2</span><span class="ttl">Tecnología, funciones y acciones de simulación</span></div>
+    <div class="part-head"><span class="tag">Participante 2</span><span class="ttl">Tecnología y funciones</span></div>
 
     <article class="slide">
       <span class="slide-tag" data-slide="alcance-tecnologico.html">Alcance tecnológico <span class="pg"></span></span>
       <h3>Alcance 2: tecnológico</h3>
       <p>En lo <strong>tecnológico</strong>, el simulador está hecho en <strong>Unity 6</strong> con C#, el <strong>Universal Render Pipeline</strong> para la iluminación, el <strong>Input System</strong> para teclado y ratón, y uGUI con TextMesh Pro para menús y rótulos. Los paquetes se usan sin modificar.</p>
-      <p>Tiene <strong>7 pruebas automáticas aprobadas</strong> y <strong>51 recursos externos</strong> documentados, cada uno con su fuente, autor y licencia; los créditos de la aplicación reproducen esas atribuciones.</p>
+      <p>Tiene <strong>31 pruebas automáticas aprobadas</strong> y <strong>51 recursos externos</strong> documentados, cada uno con su fuente, autor y licencia; los créditos de la aplicación reproducen esas atribuciones.</p>
       <p>Esta entrega es para escritorio. La versión del simulador para Android con realidad aumentada queda como ampliación futura; por separado, desarrollamos una aplicación de RA con Vuforia, cuya arquitectura veremos más adelante.</p>
     </article>
 
@@ -154,7 +155,13 @@
       <h3>Alcance 3: funcional</h3>
       <p>El tercer alcance es el <strong>funcional</strong>. El usuario <strong>recorre</strong> la clínica en primera persona con WASD o las flechas, mira con el ratón y corre con Mayús; <strong>interactúa</strong> con la tecla E a menos de 2,6 metros; <strong>devuelve</strong> objetos con R; recibe <strong>puntuación</strong>, +10 por acierto y −5 por error, sin bajar de cero; y una <strong>explicación</strong> después de cada decisión. Con Esc y M abre la pausa y el manual.</p>
       <p>La silueta blanca señala los objetos cercanos y la dorada el que se apunta; el contorno nunca revela el recipiente correcto.</p>
+      <p class="relay">Mi compañero/a nos muestra dónde se aplican estas funciones: las cinco acciones de simulación.</p>
     </article>
+  </section>
+
+  <!-- ============ PARTICIPANTE 3 ============ -->
+  <section class="part p3" id="p3">
+    <div class="part-head"><span class="tag">Participante 3</span><span class="ttl">Acciones de simulación y realismo</span></div>
 
     <article class="slide">
       <span class="slide-tag" data-slide="alcance-funcional-practicas.html">Las cinco acciones de simulación <span class="pg"></span></span>
@@ -168,14 +175,14 @@
       <h3>Realismo de la simulación</h3>
       <p>Para que se sienta como un consultorio real, la clínica <strong>responde</strong> a lo que hace el usuario. Hay <strong>seis controladores de animación</strong>: el autoclave completa su ciclo con la bandeja y la puerta, el sillón se reclina con el paciente, la lámpara y el brazo de rayos X se orientan hacia él, y los botes de pedal abren su tapa.</p>
       <p>Cada material tiene <strong>física propia</strong>: la gasa cae blanda y el vaso rebota. Soltar un punzocortante cuenta como incidente y se recoge con pinzas. Las <strong>partículas y sonidos</strong> acompañan cada acción: vapor, agua, destellos al acertar y confeti al terminar una sala.</p>
-      <p>Además, <strong>Clara</strong> es un personaje con el que el usuario puede conversar por voz, creado con <strong>Convai</strong>; es la única parte que necesita internet.</p>
+      <p>Además, en la recepción está <strong>Clara</strong>, un personaje con el que el usuario puede conversar por voz, creado con <strong>Convai</strong>; es la única parte que necesita internet.</p>
       <p class="relay">Le paso la palabra a mi compañero/a, que nos muestra cómo está construido por dentro.</p>
     </article>
   </section>
 
-  <!-- ============ PARTICIPANTE 3 ============ -->
-  <section class="part p3" id="p3">
-    <div class="part-head"><span class="tag">Participante 3</span><span class="ttl">Arquitectura</span></div>
+  <!-- ============ PARTICIPANTE 4 ============ -->
+  <section class="part p4" id="p4">
+    <div class="part-head"><span class="tag">Participante 4</span><span class="ttl">Arquitectura</span></div>
 
     <article class="slide">
       <span class="slide-tag" data-slide="arquitectura.html">Arquitectura <span class="pg"></span></span>
@@ -201,9 +208,9 @@
     </article>
   </section>
 
-  <!-- ============ PARTICIPANTE 4 ============ -->
-  <section class="part p4" id="p4">
-    <div class="part-head"><span class="tag">Participante 4</span><span class="ttl">ODS: salud y educación</span></div>
+  <!-- ============ PARTICIPANTE 5 ============ -->
+  <section class="part p5" id="p5">
+    <div class="part-head"><span class="tag">Participante 5</span><span class="ttl">ODS: salud y educación</span></div>
 
     <article class="slide">
       <span class="slide-tag" data-slide="ods.html">ODS aplicados <span class="pg"></span></span>
@@ -227,9 +234,9 @@
     </article>
   </section>
 
-  <!-- ============ PARTICIPANTE 5 ============ -->
-  <section class="part p5" id="p5">
-    <div class="part-head"><span class="tag">Participante 5</span><span class="ttl">ODS: trabajo y residuos; cierre</span></div>
+  <!-- ============ PARTICIPANTE 6 ============ -->
+  <section class="part p6" id="p6">
+    <div class="part-head"><span class="tag">Participante 6</span><span class="ttl">ODS: trabajo y residuos; cierre</span></div>
 
     <article class="slide">
       <span class="slide-tag" data-slide="ods-08.html">ODS 8 <span class="pg"></span></span>
@@ -256,7 +263,7 @@
   <section class="closing-notes">
     <h2>Notas para el ensayo</h2>
     <ul>
-      <li>Practiquen las cuatro transiciones de relevo (↪) y cambien «mi compañero/a» por el nombre de quien sigue.</li>
+      <li>Practiquen las cinco transiciones de relevo (↪) y cambien «mi compañero/a» por el nombre de quien sigue.</li>
       <li>En la arquitectura del simulador, señalen el diagrama mientras narran: frontend a la izquierda, backend a la derecha. En la de RA, recorran las tres columnas de izquierda a derecha y terminen en el ciclo de audio.</li>
       <li>Si el tiempo es corto, las más resumibles son <b>ODS 4</b> y <b>ODS 8</b>; no omitan <b>ODS 12</b>, que es el eje del proyecto.</li>
       <li>Si preguntan por la RA: la aplicación con Vuforia es un desarrollo aparte; llevar el simulador a Android con RA queda como ampliación futura.</li>
