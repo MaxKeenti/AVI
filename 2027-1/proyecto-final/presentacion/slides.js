@@ -13,6 +13,7 @@
     { file: 'alcance-tecnologico.html', section: 'Alcance', kicker: 'Alcance · 2. Tecnológico', fondo: 'corte-superior' },
     { file: 'alcance-funcional.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'clasificacion' },
     { file: 'alcance-funcional-practicas.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'procedimientos' },
+    { file: 'alcance-funcional-realismo.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'esterilizacion' },
     { file: 'arquitectura.html', section: 'Arquitectura', fondo: 'pasillo' },
     { file: 'arquitectura-flujo.html', section: 'Arquitectura', fondo: 'personal' },
     { file: 'arquitectura-ra.html', section: 'Arquitectura', kicker: 'Arquitectura · Realidad aumentada', fondo: 'corte-superior' },

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultorio Seguro — Realismo de la simulación</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  .bloques { grid-template-columns: repeat(4, 1fr); gap: 20px; flex: 1; max-height: 560px; }
+  .bloque .boton { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
+  .bloque .boton small { font-size: 15px; color: var(--resalte); letter-spacing: 0.08em; }
+  .bloque .boton span { font-size: 24px; margin-top: 2px; }
+  .bloque .cuerpo { padding: 20px 20px; }
+  .bloque .lista li { font-size: 18px; line-height: 1.42; }
+  .bloque .lista li + li { margin-top: 14px; }
+  .pie-hud { margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="scaler">
+  <div class="slide">
+    <div class="tarjeta">
+      <h2 class="titulo" style="margin-bottom:20px;">Alcance funcional: realismo de la simulación</h2>
+      <div class="bloques" data-cascada>
+        <div class="bloque">
+          <div class="boton"><small>6 CONTROLADORES</small><span>Animaciones</span></div>
+          <div class="cuerpo"><ul class="lista">
+            <li>Autoclave: la bandeja entra, la puerta cierra sobre su bisagra y el ciclo dura 3,7 s.</li>
+            <li>El sillón se reclina y sube con el paciente; la lámpara y el brazo de rayos X giran hacia su cabeza.</li>
+            <li>El pedal se hunde, la tapa se abre y el panel del paso da media vuelta: «COMPLETADO».</li>
+          </ul></div>
+        </div>
+        <div class="bloque">
+          <div class="boton"><small>RIGIDBODY POR MATERIAL</small><span>Física</span></div>
+          <div class="cuerpo"><ul class="lista">
+            <li>Masa, fricción y rebote propios: la gasa cae blanda, el vaso rebota.</li>
+            <li>Con <b>G</b> se suelta o lanza; choca con mesas y piso, levanta polvo y suena según el impacto.</li>
+            <li>Soltar un punzocortante es un incidente (−5) y se recoge con pinzas.</li>
+          </ul></div>
+        </div>
+        <div class="bloque">
+          <div class="boton"><small>PARTÍCULAS Y SONIDO</small><span>Efectos</span></div>
+          <div class="cuerpo"><ul class="lista">
+            <li>Vapor por el respiradero del autoclave y nube al abrir la puerta; chorro de agua en los grifos.</li>
+            <li>Destello al acertar, nube roja al rechazar y confeti al completar la sala.</li>
+            <li>Indicador de exposición y tono durante la toma de rayos X; sonidos sintetizados por código.</li>
+          </ul></div>
+        </div>
+        <div class="bloque">
+          <div class="boton"><small>CONVAI</small><span>Personaje</span></div>
+          <div class="cuerpo"><ul class="lista">
+            <li><b>Clara</b>, personaje no jugable que conversa con el usuario en lenguaje natural y con voz.</li>
+            <li>Creado en la plataforma Convai e integrado con su SDK para Unity.</li>
+            <li>Necesita conexión a internet; el resto del simulador funciona sin ella.</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="hud pie-hud"><b>Movimiento en primera persona:</b> aceleración, inercia, balanceo de cabeza y agacharse con C. Los clips y controladores se editan en las ventanas Animation y Animator de Unity.</div>
+    </div>
+  </div>
+</div>
+<script src="slides.js"></script>
+<script src="chrome.js"></script>
+<script src="slide.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
