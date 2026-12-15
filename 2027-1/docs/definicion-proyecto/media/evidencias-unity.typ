@@ -1,5 +1,5 @@
 #pagebreak()
-== Capturas reales de Unity
+=== Capturas reales de Unity
 
 #show figure.caption: set par(leading: 0.5em)
 

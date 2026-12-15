@@ -60,7 +60,7 @@
 #block[
   #set text(size: 9pt)
   #set par(leading: .65em)
-  #outline(title: "Índice", depth: 2)
+  #outline(title: "Índice", depth: 3)
 ]
 
 #pagebreak()
@@ -78,6 +78,86 @@ En México existe la *NOM-087-ECOL-SSA1-2002*, esta norma trata sobre el manejo 
 Tampoco sería buena idea hacer prácticas con residuos reales, esto implica riesgos para los estudiantes y el personal, se necesitarían materiales que no siempre están disponibles.
 
 De ahí surge la idea de crear un simulador 3D de un consultorio con `Unity`. La idea es que el usuario pueda moverse por ese espacio virtual, así podrá encontrar distintos residuos y saber en qué contenedor debe tirarlos, de esta manera, practica de forma segura y sin tocar materiales reales.
+
+= Marco teórico
+
+== Residuos Peligrosos Biológico-Infecciosos
+
+Los *Residuos Peligrosos Biológico-Infecciosos* (`RPBI`) son los materiales generados durante la atención de la salud que contienen o pueden contener agentes biológico-infecciosos capaces de causar efectos nocivos a la salud y al ambiente. No todo lo que se desecha en un consultorio es peligroso: a nivel internacional se estima que cerca del *85 %* de los residuos de la atención sanitaria son comparables a la basura doméstica y que el *15 %* restante es peligroso por ser infeccioso, químico o radiactivo @who2014safe. Por eso, el punto clave no es tratar todo como peligroso, sino separar correctamente.
+
+La *NOM-087-ECOL-SSA1-2002* agrupa los RPBI en cinco tipos @semarnat2003clasificacion:
+
+- *Sangre:* la sangre y sus componentes en forma líquida, así como sus derivados no comerciales.
+
+- *Cultivos y cepas:* los generados en laboratorios de diagnóstico e investigación y los utensilios usados para manipularlos.
+
+- *Patológicos:* tejidos, órganos y partes que se remueven durante procedimientos, así como muestras para análisis.
+
+- *No anatómicos:* materiales de curación empapados, saturados o goteando sangre o ciertos fluidos corporales, recipientes desechables con sangre líquida, entre otros.
+
+- *Objetos punzocortantes:* los que estuvieron en contacto con humanos o animales o sus muestras, como agujas, hojas de bisturí, lancetas y navajas.
+
+La norma también establece que la separación se haga *en el lugar donde se generan* los residuos y define el envase de cada tipo por su color y material: *bolsa roja* para residuos no anatómicos sólidos, *bolsa amarilla* para patológicos sólidos y *recipiente rígido rojo* de polipropileno para punzocortantes @semarnat2003clasificacion. Esta asociación entre tipo de residuo, color y recipiente es el conocimiento central que practica el simulador.
+
+Una separación incorrecta tiene dos costos: un RPBI que termina en la basura común expone a quienes la manejan, y un residuo común depositado en una bolsa roja se trata como peligroso sin necesidad, lo que aumenta el volumen y el costo de su tratamiento @who2014safe.
+
+== Bioseguridad en el consultorio odontológico
+
+La *bioseguridad* es el conjunto de medidas que protegen al personal, a los pacientes y al ambiente de los riesgos biológicos de la atención. En odontología estos riesgos son frecuentes, ya que los procedimientos generan contacto con sangre y saliva, aerosoles y el uso constante de instrumental punzocortante. La *NOM-013-SSA2-2015* establece, entre otras medidas, el uso de barreras de protección como guantes, y una secuencia de limpieza y esterilización del instrumental reutilizable @salud2016bucales.
+
+De ahí que en el consultorio convivan dos rutas distintas para los objetos que se usan:
+
+- *Desecho:* los materiales de un solo uso se clasifican y se depositan en el recipiente que les corresponde.
+
+- *Reprocesamiento:* el instrumental reutilizable se limpia, se inspecciona, se empaqueta y se esteriliza para volver a usarse.
+
+Confundir estas rutas es un error común, por eso el simulador las presenta por separado en las acciones de clasificación y de esterilización.
+
+== La simulación como estrategia de aprendizaje
+
+Gaba define la simulación como una *técnica*, no una tecnología, que reemplaza o amplifica experiencias reales con experiencias guiadas que reproducen aspectos importantes del mundo real de forma interactiva @gaba2004future. En el área de la salud se usa para practicar tareas que serían riesgosas, costosas o poco frecuentes si se hicieran con pacientes o materiales reales.
+
+Una revisión sistemática sobre simulación médica identificó las características que más se relacionan con un aprendizaje efectivo; entre ellas destacan la *retroalimentación*, la *práctica repetitiva*, un *entorno controlado* donde equivocarse no tiene consecuencias y *resultados de aprendizaje claramente definidos* @issenberg2005features. Estas características se reflejan en el diseño del simulador: cada acción de simulación tiene una meta concreta, se puede reiniciar y responde a cada decisión del usuario.
+
+El enfoque también se apoya en el *aprendizaje experiencial* de Kolb, que describe el aprendizaje como un ciclo de cuatro etapas @kolb1984experiential:
+
+- *Experiencia concreta:* el usuario toma un residuo dentro del consultorio virtual.
+
+- *Observación reflexiva:* revisa el resultado y la explicación que le da el sistema.
+
+- *Conceptualización abstracta:* relaciona el caso con la regla de la norma.
+
+- *Experimentación activa:* aplica la regla con el siguiente residuo o al repetir la sala.
+
+Por último, la *práctica deliberada* señala que la competencia se desarrolla con tareas bien definidas, retroalimentación inmediata y oportunidades de repetir y corregir @ericsson2004deliberate, lo que justifica que el simulador permita repetir cada acción de simulación tantas veces como sea necesario.
+
+== Retroalimentación y elementos de juego
+
+Hattie y Timperley explican que una retroalimentación útil responde tres preguntas: hacia dónde se va, cómo se va y qué sigue @hattie2007power. En el simulador, los pasos de cada sala indican la meta, el mensaje de acierto o error indica cómo se va y la explicación del destino correcto indica qué hacer en el siguiente intento.
+
+La *gamificación* es el uso de elementos de diseño de juegos en contextos que no son juegos @deterding2011gamification. El simulador incorpora algunos de estos elementos, como puntos, contadores de aciertos y errores, y un aviso de sala completada, para que el usuario pueda medir su desempeño. Al mismo tiempo, el proyecto se ubica dentro de los *juegos serios*, que son juegos cuyo propósito principal es educar o capacitar, no entretener @michael2006serious.
+
+== Entornos virtuales, inmersión y presencia
+
+Slater y Wilbur distinguen dos conceptos @slater1997framework:
+
+- *Inmersión:* lo que la tecnología ofrece de forma objetiva, como el campo de visión, la resolución o la capacidad de seguir los movimientos del usuario.
+
+- *Presencia:* la sensación subjetiva de "estar ahí" dentro del entorno virtual.
+
+Un simulador de escritorio en primera persona tiene un nivel de inmersión menor que un casco de realidad virtual, pero puede generar presencia si el entorno responde de forma creíble a las acciones del usuario. Por eso el proyecto cuida las proporciones reales del espacio, la cámara a la altura de los ojos, la física de los objetos y las animaciones del equipo.
+
+La *realidad aumentada*, que se plantea como ampliación futura del proyecto, se ubica dentro del continuo de realidad mixta propuesto por Milgram y Kishino, que va del entorno completamente real al completamente virtual @milgram1994taxonomy. En ella, los elementos virtuales se agregan sobre el entorno real en lugar de reemplazarlo.
+
+== Motores de videojuego y representación visual
+
+Un *motor de videojuego* es un software que reúne, en una sola herramienta, el renderizado, la física, el audio, la entrada del usuario y la lógica de la aplicación. En `Unity`, una escena se compone de objetos (`GameObjects`) a los que se agregan componentes; por ejemplo, un `Rigidbody` le da masa y gravedad a un objeto, un `Collider` define su forma para las colisiones y un `Animator` controla sus animaciones.
+
+Para la apariencia de los materiales se usa el *renderizado basado en física* (`PBR`), que calcula cómo la luz interactúa con cada superficie a partir de propiedades como el color base, la rugosidad y el relieve, de modo que madera, acero, cerámica o vinilo se vean distintos bajo la misma iluminación @pharr2016physically. El proyecto utiliza la `Universal Render Pipeline` de Unity, que implementa este modelo de materiales.
+
+== Personajes no jugables y agentes conversacionales
+
+Un *personaje no jugable* (`NPC`) es un personaje del entorno virtual que no controla el usuario. Tradicionalmente sus respuestas se escriben de antemano; en cambio, los *agentes conversacionales* combinan reconocimiento de voz, modelos de lenguaje y síntesis de voz para responder en lenguaje natural a lo que el usuario dice. Plataformas como `Convai` ofrecen estos agentes integrados en motores como Unity, lo que permite agregar un personaje que conversa por voz sin programar cada diálogo.
 
 = Marco referencial
 
@@ -189,7 +269,11 @@ El proyecto se va a enfocar en clasificar y organizar los residuos dentro del co
 
 Así, la propuesta quiere servir como una herramienta que ayuda al usuario a aprender y practicar antes de enfrentar una situación real, lo hace en un entorno virtual donde cometer errores no implica ningún riesgo para la salud.
 
-= Fundamento del contenido educativo
+= Desarrollo
+
+Esta sección describe cómo se construyó *Consultorio Seguro* a partir de lo planteado en el marco metodológico: primero, la base normativa de los casos que se presentan al usuario; después, la construcción del entorno y de su interacción en `Unity`; luego, los recursos externos utilizados, las pruebas que comprueban el funcionamiento y, por último, los límites del simulador.
+
+== Fundamento del contenido educativo
 
 El ejercicio aplica casos concretos y no equipara todo material usado con un RPBI. La referencia es la NOM-087-SEMARNAT-SSA1-2002, publicada con la denominación ECOL; el catálogo oficial consultado la identifica como vigente @economia2003rpbi.
 
@@ -205,9 +289,9 @@ La separación y el envasado se basan en los apartados 4 y 6.2 y la tabla 2 de l
 
 El instrumental reutilizable sigue una ruta diferente: limpieza, secado, inspección, empaque y esterilización validada de acuerdo con el fabricante. La NOM-013-SSA2-2015 sustenta esta secuencia; llevar un objeto a una estación virtual no representa un ciclo real ni certifica que esté estéril @salud2016bucales.
 
-= Desarrollo de Consultorio Seguro
+== Construcción de Consultorio Seguro
 
-== Diseño y alcance
+=== Diseño y alcance
 
 Consultorio Seguro se desarrolla en Unity como una clínica odontológica interactiva con cinco salas de acciones de simulación. La arquitectura, el equipamiento y las actividades forman una escena editable; los recursos externos cuentan con documentación de procedencia, licencia y adaptaciones.
 
@@ -217,7 +301,7 @@ La recepción cuenta con un mostrador de planta redondeada, carpintería de arch
 
 En procedimientos y radiografía, los sillones dentales cuentan con cojines contorneados, costuras, grano fino de vinilo, fuelle y pedal. Las salas disponen de taburetes regulables y, en procedimientos, de una unidad de agua e instrumental con mangueras y escupidera. Estos complementos son geometría propia; las adaptaciones de cada modelo externo se describen en el catálogo y los créditos.
 
-== Programa arquitectónico
+=== Programa arquitectónico
 
 La clínica se sitúa en la planta baja de un edificio alto, con acceso identificable desde la banqueta. El entorno incluye edificios vecinos, calle y mobiliario urbano. Los pisos superiores son contexto exterior; la actividad educativa se desarrolla en la clínica.
 
@@ -239,7 +323,7 @@ La distribución consta de una recepción con mostrador reconocible desde la ent
 
 Los nombres y números se colocan a altura de lectura y se orientan para guiar en ambos sentidos. Las instrucciones y el manual de cada acción de simulación deben permanecer visibles desde el espacio de uso, sin atravesar muebles para consultarlos.
 
-== Materiales, iluminación y modelos
+=== Materiales, iluminación y modelos
 
 La paleta emplea blancos cálidos, verde salvia, madera clara y tapicería neutra. Los acabados distinguen porcelanato satinado, yeso pintado, madera, acero, cerámica, vidrio y plásticos médicos. Las texturas externas de madera y muro incluyen color, normal y rugosidad; su fuente está en el catálogo. La iluminación y las reflexiones deben evaluarse desde la altura de los ojos, especialmente al cruzar del exterior a la recepción y de esta a las salas.
 
@@ -247,7 +331,7 @@ Los modelos de espera y vegetación proceden de Poly Haven: Modern Arm Chair 01 
 
 Una licencia válida no garantiza fidelidad clínica. Parte del equipo de 3D Assets tiene geometría simplificada y el proveedor declara generación mediante inteligencia artificial. El modelo de jeringa es genérico. La biblioteca incluye un maniquí de exhibición para evaluación que no forma parte de la escena. Estas limitaciones se mantienen explícitas; el objetivo de representación arquitectónica no constituye una afirmación de fotorrealismo ya verificado.
 
-== Interacción y accesibilidad
+=== Interacción y accesibilidad
 
 El recorrido es en primera persona. Los controles usan teclado y ratón, con avisos de interacción en español. El manual está disponible desde el inicio, la pausa y cada sala, con regreso claro al contexto de origen. La puntuación ofrece retroalimentación sobre la decisión, y cada acción de simulación puede repetirse.
 
@@ -270,14 +354,32 @@ La distribución definida en el constructor contiene 13 objetos y 10 pasos previ
 
 Estos recuentos describen la escena; la aprobación de sus recorridos e interacciones se registra por separado.
 
-== Escena editable y vistas
+=== Realismo de la simulación
+
+Para que el consultorio se sienta como un lugar real, la clínica responde a lo que hace el usuario. Los efectos se agregan al iniciar Play desde `Scripts/Runtime/Simulacion/`, sin modificar la escena guardada:
+
+- *Física:* cada material tiene un `Rigidbody` con masa, fricción y rebote propios, por ejemplo, la gasa cae blanda y el vaso rebota. Con G se suelta o se lanza el objeto sostenido, que choca con mesas y piso, levanta polvo y suena según el impacto. Soltar un punzocortante cuenta como incidente, resta 5 puntos y el objeto se recoge con pinzas.
+
+- *Manipulación:* es obligatorio tomar guantes del dispensador antes de manipular materiales, una mano enguantada sostiene el objeto, que se puede inspeccionar con la rueda o con clic derecho y arrastre. Los botes de pedal tienen tapa con bisagra y bolsa del color del destino; el contenedor rígido rojo de punzocortantes tiene abertura fija.
+
+- *Movimiento:* el recorrido tiene aceleración, inercia y balanceo de cabeza, y el usuario puede agacharse con C. En Procedimientos el sillón se reclina y sube con el paciente y la lámpara orienta su brazo hacia la boca; en Radiografía el brazo articulado gira hacia la cabeza del paciente.
+
+- *Animaciones:* seis controladores editables en las ventanas Animation y Animator de Unity mueven las tapas, el sillón y su respaldo, la lámpara, el brazo de rayos X, la puerta del autoclave y los paneles de paso, que dan media vuelta y muestran «COMPLETADO». El autoclave completa un ciclo con bandeja, puerta e indicadores.
+
+- *Partículas y sonido:* vapor del autoclave, chorro de agua en los grifos, destellos al acertar, nube roja al rechazar y confeti al completar una acción de simulación. El indicador de exposición se enciende durante la toma de rayos X. Los sonidos se sintetizan por código; no se agregó audio de terceros.
+
+En la recepción se encuentra *Clara*, un personaje no jugable creado en la plataforma `Convai` e integrado con su SDK para Unity, con el que el usuario puede conversar por voz. Es la única parte del simulador que necesita conexión a internet; las acciones de simulación funcionan sin ella.
+
+=== Escena editable y vistas
 
 La escena principal se guarda en `Assets/ConsultorioSeguro/Escenas/ConsultorioSeguro.unity`. La jerarquía organiza arquitectura, techos y torre, equipamiento, entorno urbano, iluminación, interacción y vistas. Los objetos se inspeccionan y editan antes de iniciar Play.
 
 El menú *Consultorio Seguro → Vistas* ofrece exterior, recepción, espera, pasillo, las cinco salas, personal y corte superior. El corte oculta techos y torre únicamente para la inspección del editor. La herramienta de captura utiliza cámaras de Unity a 1,65 m para los interiores; la cámara exterior también se sitúa a 1,65 m y dirige la mirada hacia la torre; únicamente el corte utiliza una posición elevada. Los menús y el comportamiento durante el recorrido requieren una comprobación separada en ejecución.
 
 
-== Registro exhaustivo de recursos externos
+== Recursos externos y dependencias
+
+=== Registro exhaustivo de recursos externos
 
 El siguiente catálogo registra 51 recursos originales en 18 carpetas, de `Assets/Terceros`, incluidos archivos de evaluación que pueden no aparecer en la escena. Las dependencias de software y los recursos esenciales de TextMesh Pro se describen a continuación y no forman parte de ese recuento. Cada entrada incluye fuente, autor, licencia, archivos y modificaciones. Se conservan los nombres originales para identificar las páginas de descarga. La fecha de consulta corresponde al registro de procedencia de cada recurso.
 
@@ -287,7 +389,7 @@ La biblioteca registra originales y derivados, mientras que los créditos de la 
   #include "media/catalogo-recursos.typ"
 ]
 
-== Dependencias y recursos esenciales de Unity
+=== Dependencias y recursos esenciales de Unity
 
 El proyecto declara Unity 6000.4.6f1, Universal Render Pipeline 17.4.0, Input System 1.19.0, uGUI 2.0.0, Unity glTFast 6.20.0 y Unity Test Framework 1.6.0. Los paquetes se conservan sin modificaciones; sus versiones están en `Packages/manifest.json` y sus dependencias transitivas en `Packages/packages-lock.json`.
 
@@ -301,7 +403,9 @@ El proyecto declara Unity 6000.4.6f1, Universal Render Pipeline 17.4.0, Input Sy
 
 #pagebreak()
 
-= Verificación y evidencias
+== Verificación y evidencias
+
+=== Recorrido y acciones de simulación
 
 *Verificación al 5 de octubre de 2026:* Unity 6000.4.6f1 abre y compila la escena; las siete pruebas de PlayMode terminan aprobadas, sin fallos. La escena contiene 10 pasos y 13 objetos entre las cinco acciones de simulación. El informe XML acompaña al proyecto; la ejecución documentada termina a las 22:08:56 de Ciudad de México (6 de octubre, 04:08:56 UTC).
 
@@ -313,15 +417,61 @@ El proyecto se abrió desde Unity Hub y se inspeccionaron recepción, procedimie
 
 La iluminación combina luz directa, rellenos y ocho sondas de reflexión guardadas; no se horneó iluminación global. El renderizado Forward+ usa sombras suaves y mezcla de sondas con proyección de caja. Los vidrios transparentes no proyectan sombras opacas. Parte del equipo dental presenta geometría simplificada. Las imágenes muestran el nivel visual obtenido, sin afirmar que se haya alcanzado fotorrealismo.
 
-Los registros `Capturas/REVISION.md`, `ENTREGA.md` y `Verificacion/pruebas-playmode.xml` detallan la evidencia. Las cuatro figuras siguientes son copias íntegras de las capturas; `media/origen-capturas-unity.json` conserva sus sumas.
+=== Efectos y modelos de simulación
+
+*Verificación al 23 de noviembre de 2026:* después de incorporar los efectos de simulación, una nueva ejecución en Unity 6000.4.6f1 reúne *31 pruebas de PlayMode aprobadas, sin fallos*. Incluye las 7 pruebas anteriores del recorrido y las acciones de simulación, 14 pruebas de efectos (física, movimiento, partículas, manipulación y animaciones) y 10 pruebas sobre la escena entregable: pacientes en los sillones, respaldo que se reclina, brazo de rayos X que gira sin mover su base, ciclo completo del autoclave, 17 recipientes con tapa, pedal y bolsa, guantes obligatorios, incidente con punzocortante recogido con pinzas, indicador de exposición y propiedades físicas por material. El recorrido íntegro se pone guantes en cada sala.
+
+No se realizó una prueba manual con teclado y ratón de la inspección con clic derecho ni del lanzamiento con G. El personaje de Convai se incorporó después de esta ejecución y no está cubierto por las pruebas automatizadas.
+
+=== Capturas y registros
+
+Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmode.xml` y `Verificacion/pruebas-modelos-simulacion-2026-11-23.xml` detallan la evidencia. Las cuatro figuras siguientes son copias íntegras de las capturas; `media/origen-capturas-unity.json` conserva sus sumas.
 
 #include "media/evidencias-unity.typ"
 
-= Límites del simulador
+== Límites del simulador
 
 La aplicación representa decisiones de separación y manejo inicial; no reproduce una extracción, una esterilización validada o un estudio radiográfico real. Quedan fuera de alcance la certificación de instalaciones, dosimetría, transporte y disposición final. El contenido debe ser revisado por el profesional de referencia antes de utilizarse como capacitación clínica formal.
 
-El simulador está orientado al escritorio. La exportación a Android y la realidad aumentada requieren su propia implementación y verificación; no se declaran completas.
+El simulador está orientado al escritorio. La exportación a Android y la realidad aumentada requieren su propia implementación y verificación; no se declaran completas. La conversación con Clara depende de un servicio externo y de la conexión a internet, por lo que su disponibilidad no está garantizada.
+
+#pagebreak()
+
+= Conclusiones
+
+El desarrollo de *Consultorio Seguro* cumplió el objetivo general de crear un simulador interactivo en 3D con `Unity` para practicar la identificación, clasificación y manejo de Residuos Peligrosos Biológico-Infecciosos y residuos comunes dentro de un consultorio virtual. El resultado es una clínica odontológica que se puede recorrer en primera persona, con recepción, sala de espera, pasillo, sala de personal y cinco salas donde se realizan las acciones de simulación.
+
+Los objetivos específicos se atendieron de la siguiente manera:
+
+- *Consultorio virtual:* la escena reproduce una clínica con proporciones reales, mobiliario, equipo dental y materiales físicamente basados, y se conserva editable para seguir mejorándola.
+
+- *Recipientes de separación:* el usuario encuentra bolsas roja y amarilla, contenedores rígidos para punzocortantes, botes para residuos comunes y una ruta de reprocesamiento para el instrumental reutilizable.
+
+- *Señalización:* cada sala tiene su nombre, número, pasos y manual visibles desde el espacio de uso.
+
+- *Recorrido:* el usuario puede caminar por toda la clínica y acercarse a los puntos donde se generan y depositan los residuos.
+
+- *Mensajes de retroalimentación:* cada decisión recibe una respuesta que indica si fue correcta y explica la regla que se aplica.
+
+- *Evaluación:* la puntuación suma 10 puntos por acierto y resta 5 por error, con registro separado por sala y la posibilidad de reiniciar cada acción de simulación.
+
+Estos resultados se comprobaron con pruebas automatizadas: la última ejecución reúne 31 pruebas de PlayMode aprobadas que recorren la clínica completa, resuelven las cinco acciones de simulación y verifican los efectos de física, manipulación y animación. Las pruebas confirman que el simulador *funciona* como se diseñó, pero no miden cuánto *aprenden* los usuarios.
+
+Por eso, la hipótesis queda planteada pero todavía no comprobada. El marco teórico respalda que un entorno seguro, con práctica repetible y retroalimentación inmediata, favorece el aprendizaje @issenberg2005features, y el simulador reúne esas características; sin embargo, para confirmar que los usuarios entienden mejor el manejo de los residuos haría falta una evaluación con estudiantes, por ejemplo, comparar sus resultados antes y después de usar el simulador.
+
+Durante el desarrollo también se confirmó que la representación visual y la exactitud del contenido son cosas distintas. Un modelo con licencia válida o una escena con buena iluminación no garantizan fidelidad clínica, por eso el documento registra la procedencia de cada recurso, distingue lo que se comprobó de lo que no y limita los casos a situaciones concretas sustentadas en la *NOM-087-ECOL-SSA1-2002* y la *NOM-013-SSA2-2015*.
+
+Como trabajo futuro se proponen los siguientes pasos:
+
+- Revisar los casos con el especialista de referencia antes de usar el simulador en una capacitación formal.
+
+- Evaluar el aprendizaje con usuarios reales y realizar una caminata manual completa con teclado y ratón.
+
+- Medir el rendimiento en otros equipos y revisar la accesibilidad con distintos dispositivos.
+
+- Desarrollar la versión para `Android` con realidad aumentada, que en esta entrega se plantea solo como ampliación.
+
+Finalmente, el proyecto muestra que los entornos virtuales 3D pueden usarse fuera del entretenimiento como apoyo para la enseñanza de la bioseguridad. Practicar la separación de residuos sin usar materiales reales no genera basura ni riesgos, y ayuda a formar un hábito que protege al personal de salud, a los pacientes, a quienes recolectan los residuos y al ambiente.
 
 #pagebreak()
 
