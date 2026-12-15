@@ -1,5 +1,6 @@
 Capturas renderizadas por Unity 6000.4.6f1 desde la escena guardada.
-Fecha UTC: 2026-10-06T04:08:17.4894650Z
+Fecha UTC: 2026-12-15T05:22:59Z (14 de diciembre de 2026, hora de Ciudad de México).
 Resolución: 1800 × 1125. Altura de cámara interior: 1.65 m.
 El exterior utiliza altura de ojos; el corte superior utiliza una cámara elevada. Posiciones en ClinicBuilder.Views.cs.
+Mismas cámaras y ajustes que «Guardar capturas de Unity», sin volver a hornear las sondas de reflexión ni guardar la escena.
 Estas imágenes no sustituyen las pruebas de interacción.

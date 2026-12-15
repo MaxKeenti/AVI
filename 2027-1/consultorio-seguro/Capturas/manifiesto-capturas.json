@@ -8,95 +8,107 @@
   "archivos": [
     {
       "archivo": "01-exterior.png",
-      "sha256": "0563383179abbf49372d434a0ecc4528c11d7d4b129e8ae848ca87406765b228",
+      "sha256": "cff2a19575e77d80324a7a5b6bf374dd34f2961d7bf26da2a7b4e1322951706e",
       "tipo": "arquitectura",
       "ancho": 1800,
       "alto": 1125,
       "copia_typst": "unity-01-exterior.png",
-      "copia_identica": true
+      "copia_identica": true,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "02-acceso.png",
-      "sha256": "baf82dc3804d626cba510ce7422b72a0989d53a852c39a17323fa3df6e392d5c",
+      "sha256": "0c98cef98209a036a5c04b3499afd0677b6f79927634ed1e7a2f48b719c031da",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "03-recepcion.png",
-      "sha256": "4141be5ecbe25a730ce817b6bd6093212b2f0a28c6ca8e105a07a6fe2997b7ab",
+      "sha256": "d70a0890ac1033c99b09f4739d51d2f9325dfaf0d9efafb1aadeb433c57fd6d8",
       "tipo": "arquitectura",
       "ancho": 1800,
       "alto": 1125,
       "copia_typst": "unity-03-recepcion.png",
-      "copia_identica": true
+      "copia_identica": true,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "04-espera.png",
-      "sha256": "3607b7070e077455d9fad89b6419d6e7372fad76138ddbaca05ce827d8ac8b8f",
+      "sha256": "a6134f32586c366abe0106b1408c9aa4903f84d444f624a88e80cce9acdd471e",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "05-pasillo.png",
-      "sha256": "296834b53ccc8e52d0bff7d90364a2664a07ad1d8e3da3505b4b33e6727c335f",
+      "sha256": "122474bea145e86d36622377dbdd651a835da8ad63fdda65de14117def839775",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "06-clasificacion.png",
-      "sha256": "280970b32c7f3305b7be5d9e2d27dfc3762df2f3df1bef721258d7fd25b6a9f0",
+      "sha256": "981d556e2bd85bc92d7e06ef9947ec6b8b65b38796843a8332a1596d56604ca3",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "07-esterilizacion.png",
-      "sha256": "c455fdc96cf25a84176ce0a68728430612e44e008d21a2a1aef874f6f1317b39",
+      "sha256": "b0099b98e9d10c7ef8488dcec929878c45f9a18d5b1b7da4ba8c1d2fdb0c7b33",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "08-materiales.png",
-      "sha256": "6c3ef8b54294aeb1eeb845a1940000cb1f1993986bbc24f09ca2010cecfb1fb9",
+      "sha256": "a2eecdbc3a84265609d9c6ec3611d81d7b6d1831e9760285f84dd72dbc735f13",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "09-procedimientos.png",
-      "sha256": "115293c9b729993348b30bef0c923f4e4616d5d307bc4df98e39eb6be16f33b7",
+      "sha256": "cfed2a81ffc0422308dda13f77c9e96d4ee1dcf255ec7e10bd9a5a38ff4251fa",
       "tipo": "arquitectura",
       "ancho": 1800,
       "alto": 1125,
       "copia_typst": "unity-09-procedimientos.png",
-      "copia_identica": true
+      "copia_identica": true,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "10-radiografia.png",
-      "sha256": "991003eecff56126fdfe05dc15826bf5af989b8d20088d3b1b519c73eb7e4ddd",
+      "sha256": "cdee9bb39d69ef0eb4d6fa8cec8d2d884c083563601dc35eb4408eb29eaa2e34",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "11-personal.png",
-      "sha256": "8f0362662e43bd18e7edf8afea6d8766a1c432f9ef552606687bb1768a69c0dc",
+      "sha256": "a27e2a615e11f8d0c6d0338a6678cce0f457254f555c0d3842638bd58d5e18f8",
       "tipo": "arquitectura",
       "ancho": 1800,
-      "alto": 1125
+      "alto": 1125,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "12-corte-superior.png",
-      "sha256": "b9aaa87d52549ff98e97f8c4ae7036a19f74fbba6cef0a2adac43e5239ac83a1",
+      "sha256": "ba873ea0a3a132a02ca0a784fa97e61bc07cc0e09293e64abe36aa22cbb7c0ac",
       "tipo": "arquitectura",
       "ancho": 1800,
       "alto": 1125,
       "copia_typst": "unity-12-corte-superior.png",
-      "copia_identica": true
+      "copia_identica": true,
+      "fecha": "2026-12-14"
     },
     {
       "archivo": "13-inicio.png",

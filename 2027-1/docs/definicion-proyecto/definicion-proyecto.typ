@@ -429,7 +429,7 @@ No se realizó una prueba manual con teclado y ratón de la inspección con clic
 
 === Capturas y registros
 
-Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmode.xml` y `Verificacion/pruebas-modelos-simulacion-2026-11-23.xml` detallan la evidencia. Las cuatro capturas siguientes son copias íntegras; `media/origen-capturas-unity.json` conserva sus sumas. El mapa de la clínica que las acompaña es un render posterior, del 14 de diciembre de 2026, con la misma cámara del corte superior (`media/mapa-clinica.jpg`); sus marcadores se dibujan en el documento.
+Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmode.xml` y `Verificacion/pruebas-modelos-simulacion-2026-11-23.xml` detallan la evidencia. Las cuatro capturas siguientes son copias íntegras; `media/origen-capturas-unity.json` conserva sus sumas. Se renderizaron de nuevo el 14 de diciembre de 2026, con las mismas cámaras de las vistas del editor, por lo que ya muestran los botes de pedal, los pacientes en los sillones, a Clara en la recepción y los carteles de los ODS. El mapa de la clínica que las acompaña usa la cámara del corte superior al doble de resolución (`media/mapa-clinica.jpg`); sus marcadores se dibujan en el documento.
 
 #include "media/evidencias-unity.typ"
 

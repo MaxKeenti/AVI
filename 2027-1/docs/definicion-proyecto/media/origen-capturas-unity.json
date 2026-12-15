@@ -1,28 +1,28 @@
 {
-  "fecha": "2026-10-05",
+  "fecha": "2026-12-14",
   "imagenes": [
     {
       "origen": "2027-1/consultorio-seguro/Capturas/01-exterior.png",
       "copia": "unity-01-exterior.png",
-      "sha256": "0563383179abbf49372d434a0ecc4528c11d7d4b129e8ae848ca87406765b228",
+      "sha256": "cff2a19575e77d80324a7a5b6bf374dd34f2961d7bf26da2a7b4e1322951706e",
       "sin_modificaciones": true
     },
     {
       "origen": "2027-1/consultorio-seguro/Capturas/03-recepcion.png",
       "copia": "unity-03-recepcion.png",
-      "sha256": "4141be5ecbe25a730ce817b6bd6093212b2f0a28c6ca8e105a07a6fe2997b7ab",
+      "sha256": "d70a0890ac1033c99b09f4739d51d2f9325dfaf0d9efafb1aadeb433c57fd6d8",
       "sin_modificaciones": true
     },
     {
       "origen": "2027-1/consultorio-seguro/Capturas/09-procedimientos.png",
       "copia": "unity-09-procedimientos.png",
-      "sha256": "115293c9b729993348b30bef0c923f4e4616d5d307bc4df98e39eb6be16f33b7",
+      "sha256": "cfed2a81ffc0422308dda13f77c9e96d4ee1dcf255ec7e10bd9a5a38ff4251fa",
       "sin_modificaciones": true
     },
     {
       "origen": "2027-1/consultorio-seguro/Capturas/12-corte-superior.png",
       "copia": "unity-12-corte-superior.png",
-      "sha256": "b9aaa87d52549ff98e97f8c4ae7036a19f74fbba6cef0a2adac43e5239ac83a1",
+      "sha256": "ba873ea0a3a132a02ca0a784fa97e61bc07cc0e09293e64abe36aa22cbb7c0ac",
       "sin_modificaciones": true
     }
   ]

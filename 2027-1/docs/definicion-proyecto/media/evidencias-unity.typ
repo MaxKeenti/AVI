@@ -3,8 +3,6 @@
 
 #show figure.caption: set par(leading: 0.5em)
 
-Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviembre y diciembre, por lo que todavía no muestran los botes de pedal, los pacientes en los sillones ni a Clara en la recepción. La distribución de la clínica no cambió desde entonces, así que siguen siendo válidas para ubicar cada espacio. El mapa de la @mapa-clinica, en cambio, se renderizó el 14 de diciembre de 2026 y ya muestra estos elementos.
-
 #figure(
   image("unity-01-exterior.png", width: 88%),
   caption: [Exterior. Cámara a 1,65 m dirigida hacia la torre; clínica en planta baja y contexto urbano.],
@@ -12,13 +10,13 @@ Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviemb
 
 #figure(
   image("unity-03-recepcion.png", width: 88%),
-  caption: [Recepción. Mostrador de registro y acceso al pasillo, vistos a 1,65 m.],
+  caption: [Recepción. Mostrador de registro con Clara, carteles de los ODS y acceso al pasillo, vistos a 1,65 m.],
 )
 
 #pagebreak()
 #figure(
   image("unity-09-procedimientos.png", width: 88%),
-  caption: [Sala 04. Sillón, lámpara, charola, estaciones y recipientes desde la entrada, a 1,65 m.],
+  caption: [Sala 04. Paciente en el sillón, lámpara operatoria, charola y estaciones de pasos desde la entrada, a 1,65 m.],
 )
 
 #figure(
@@ -83,7 +81,7 @@ Para ubicar de un vistazo lo que hay en cada espacio, la @mapa-clinica marca sob
         )
       }
     ],
-    caption: [Mapa de la clínica: corte superior renderizado en Unity el 14 de diciembre de 2026. Los marcadores se agregan en este documento.],
+    caption: [Mapa de la clínica sobre el corte superior, renderizado al doble de resolución. Los marcadores se agregan en este documento.],
   ) <mapa-clinica>
 
   #set par(justify: false, leading: 0.45em)

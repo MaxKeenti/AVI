@@ -26,3 +26,7 @@ Las vistas 01–11 usan cámara a 1,65 m; 12 es un corte elevado. Las vistas 13�
 Inspección: recepción identificable desde acceso, rutas despejadas, materiales coherentes, equipo orientado, instrucciones sobre muros libres, contorno blanco/dorado y menús en español. La captura 18 registra cinco acciones de simulación completadas. El refinamiento incorpora mostrador redondeado, carpintería y emblema, tapicería clara, detalles de pasillo, sillones contorneados y complementos dentales. Se corrigieron brillos artificiales y la posición del mobiliario que impedía el recorrido.
 
 Límites: equipo dental de geometría simplificada, iluminación global sin hornear y entorno urbano de contexto. El análisis de estas imágenes y las 7 pruebas aprobadas no equivalen a una caminata manual exhaustiva, un ensayo clínico o una medición de rendimiento.
+
+## Actualización · 14 de diciembre de 2026
+
+Las vistas 01–12 se renderizaron de nuevo con las mismas cámaras y ajustes de `ClinicBuilder.Views.cs`, sin volver a hornear las sondas de reflexión ni guardar la escena. Ahora muestran los cambios de noviembre y diciembre: botes de pedal y contenedores de punzocortantes, pacientes en Procedimientos y Radiografía, Clara (Convai) en la recepción y los carteles de los ODS. Las vistas 13–18 conservan su versión del 6 de octubre. `manifiesto-capturas.json` registra las nuevas sumas SHA-256 y la fecha de cada vista actualizada.
