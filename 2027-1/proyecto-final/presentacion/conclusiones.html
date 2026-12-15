@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultorio Seguro — Conclusiones</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* Tres resultados en bloques numerados, luego trabajo futuro y la idea de cierre. */
+  .resultados { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .resultados .boton { gap: 14px; font-size: 25px; min-height: 62px; }
+  .resultados .boton i { font-style: normal; font-weight: 700; font-size: 17px; color: var(--resalte); }
+  .resultados .cuerpo { font-size: 20.5px; line-height: 1.45; padding: 18px 22px; }
+  .resultados .cuerpo b { font-weight: 700; }
+  .resultados .dato { display: block; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--salvia); margin-bottom: 6px; }
+
+  .abajo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .futuro { border: 1px solid var(--linea); padding: 18px 24px 20px; }
+  .futuro .seccion { font-size: 17px; color: var(--salvia); margin-bottom: 10px; }
+  .futuro .lista li { font-size: 20px; }
+  .futuro .lista li + li { margin-top: 6px; }
+  .idea { display: flex; flex-direction: column; justify-content: center; font-size: 23px; line-height: 1.45; padding: 18px 28px; }
+  .idea small { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--resalte); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="scaler">
+  <div class="slide">
+    <div class="tarjeta">
+      <h2 class="titulo" style="margin-bottom:28px;">Conclusiones</h2>
+      <div class="bloques resultados" data-cascada>
+        <div class="bloque">
+          <div class="boton"><i>1</i>Objetivo cumplido</div>
+          <div class="cuerpo"><span class="dato">31 pruebas PlayMode aprobadas</span>Una clínica 3D que se recorre en primera persona, con cinco acciones de simulación. Las pruebas confirman que <b>funciona</b> como se diseñó, pero no miden cuánto se aprende.</div>
+        </div>
+        <div class="bloque">
+          <div class="boton"><i>2</i>Evaluación</div>
+          <div class="cuerpo"><span class="dato">2 especialistas · 6 estudiantes</span>El 21 de noviembre de 2026, con María del Carmen Roa Campos y David Yahutentzi Roa. Sus observaciones mostraron que el entorno debe <b>responder a la vista y al oído</b>, no solo con un mensaje en pantalla.</div>
+        </div>
+        <div class="bloque">
+          <div class="boton"><i>3</i>Hipótesis</div>
+          <div class="cuerpo"><span class="dato">Respaldada de forma cualitativa</span>Sin más cambios en la revisión final: útil en las <b>primeras etapas del aprendizaje</b>, porque mantiene los riesgos fuera de alcance y da <b>confianza</b>.</div>
+        </div>
+      </div>
+      <div class="abajo" data-cascada>
+        <div class="futuro">
+          <p class="seccion">Trabajo futuro</p>
+          <ul class="lista">
+            <li>Medir el aprendizaje antes y después de usarlo, con un grupo más amplio.</li>
+            <li>Llevar el simulador a Android con realidad aumentada.</li>
+          </ul>
+        </div>
+        <div class="hud idea"><small>En pocas palabras</small>Practicar sin materiales reales no genera basura ni riesgos, y forma un hábito que protege al personal, a los pacientes y al ambiente.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="slides.js"></script>
+<script src="chrome.js"></script>
+<script src="slide.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

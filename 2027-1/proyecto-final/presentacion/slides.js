@@ -24,7 +24,7 @@
     { file: 'ods-04.html', section: 'Objetivos de Desarrollo Sostenible', kicker: 'ODS 4', fondo: 'espera' },
     { file: 'ods-08.html', section: 'Objetivos de Desarrollo Sostenible', kicker: 'ODS 8', fondo: 'radiografia' },
     { file: 'ods-12.html', section: 'Objetivos de Desarrollo Sostenible', kicker: 'ODS 12', fondo: 'materiales' },
-    { file: 'evaluacion.html', section: 'Evaluación', fondo: 'procedimientos' },
+    { file: 'conclusiones.html', section: 'Conclusiones', fondo: 'procedimientos' },
     { file: 'cierre.html', fondo: 'acceso' },
   ];
 
