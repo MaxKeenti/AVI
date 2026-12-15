@@ -429,7 +429,7 @@ No se realizó una prueba manual con teclado y ratón de la inspección con clic
 
 === Capturas y registros
 
-Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmode.xml` y `Verificacion/pruebas-modelos-simulacion-2026-11-23.xml` detallan la evidencia. Las cuatro figuras siguientes son copias íntegras de las capturas; `media/origen-capturas-unity.json` conserva sus sumas.
+Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmode.xml` y `Verificacion/pruebas-modelos-simulacion-2026-11-23.xml` detallan la evidencia. Las cuatro capturas siguientes son copias íntegras; `media/origen-capturas-unity.json` conserva sus sumas. El mapa de la clínica que las acompaña usa un recorte de la captura del corte superior (`media/mapa-clinica.png`) y dibuja sus marcadores en el documento.
 
 #include "media/evidencias-unity.typ"
 
