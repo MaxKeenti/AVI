@@ -14,6 +14,7 @@
     { file: 'alcance-funcional.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'clasificacion' },
     { file: 'alcance-funcional-practicas.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'procedimientos' },
     { file: 'alcance-funcional-realismo.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'esterilizacion' },
+    { file: 'mapa.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'pasillo' },
     { file: 'recorrido.html', section: 'Alcance', kicker: 'Alcance · 3. Funcional', fondo: 'recepcion' },
     { file: 'arquitectura.html', section: 'Arquitectura', fondo: 'pasillo' },
     { file: 'arquitectura-flujo.html', section: 'Arquitectura', fondo: 'personal' },

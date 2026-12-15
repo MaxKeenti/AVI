@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultorio Seguro — Mapa de la clínica</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  .contenido { display: grid; grid-template-columns: 730px 1fr; gap: 36px; flex: 1; min-height: 0; padding-bottom: 30px; }
+
+  /* Corte superior de Unity con marcadores en porcentaje del recorte (1080 × 840). */
+  .plano { position: relative; align-self: start; width: 730px; aspect-ratio: 1080 / 840; background: #6a6d6b; }
+  .plano img { display: block; width: 100%; height: 100%; }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    min-width: 38px; height: 38px; padding: 0 7px;
+    font-size: 18px; font-style: normal; font-weight: 700; color: #fff; background: var(--salvia);
+    box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0, 0, 0, 0.35);
+    transition: transform .15s, background .15s;
+  }
+  .pin.llegada { border-radius: 50%; padding: 0; width: 38px; background: var(--tinta); }
+  .pin.personal { background: #7d8a84; }
+  .pin.activo { background: var(--dorado); color: var(--tinta); transform: translate(-50%, -50%) scale(1.18); z-index: 2; }
+
+  .leyenda { display: flex; flex-direction: column; min-height: 0; }
+  .grupo { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); margin: 0 0 4px; }
+  .entradas + .grupo { margin-top: 12px; }
+  .entradas { list-style: none; }
+  .entradas li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; padding: 3px 4px; cursor: default; }
+  .entradas li.activo { background: rgba(255, 184, 66, 0.22); }
+  .entradas .n {
+    display: flex; align-items: center; justify-content: center; height: 28px; margin-top: 2px;
+    font-size: 14px; font-style: normal; font-weight: 700; color: #fff; background: var(--salvia);
+  }
+  .entradas .llegada .n { border-radius: 50%; width: 28px; margin-left: 3px; background: var(--tinta); }
+  .entradas .personal .n { background: #7d8a84; }
+  .entradas b { display: block; font-size: 17px; line-height: 1.2; }
+  .entradas span { display: block; font-size: 14.5px; line-height: 1.25; color: var(--tinta-suave); margin-top: 1px; }
+
+  .cada-sala { margin-top: 14px; padding: 10px 14px; font-size: 14.5px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="scaler">
+  <div class="slide">
+    <div class="tarjeta">
+      <h2 class="titulo" style="margin-bottom:18px;">Mapa de la clínica: qué hay y dónde</h2>
+      <div class="contenido">
+        <div class="plano">
+          <img src="media/mapa-clinica.jpg" alt="Corte superior de la clínica en Unity: recepción al frente, pasillo central y salas a ambos lados.">
+          <span class="pin llegada" data-p="A" style="left:77.6%;top:85.2%">A</span>
+          <span class="pin llegada" data-p="B" style="left:74.2%;top:54.2%">B</span>
+          <span class="pin llegada" data-p="C" style="left:60.0%;top:84.2%">C</span>
+          <span class="pin llegada" data-p="D" style="left:51.5%;top:62.6%">D</span>
+          <span class="pin" data-p="01" style="left:41.2%;top:60.6%">01</span>
+          <span class="pin" data-p="02" style="left:62.6%;top:45.7%">02</span>
+          <span class="pin" data-p="03" style="left:29.9%;top:47.7%">03</span>
+          <span class="pin" data-p="04" style="left:51.2%;top:32.9%">04</span>
+          <span class="pin" data-p="05" style="left:18.6%;top:34.8%">05</span>
+          <span class="pin personal" data-p="06" style="left:39.9%;top:20.0%">06</span>
+        </div>
+
+        <div class="leyenda">
+          <p class="grupo">Llegada</p>
+          <ul class="entradas">
+            <li class="llegada" data-p="A"><i class="n">A</i><div><b>Entrada</b><span>Acceso desde la banqueta, bajo la marquesina.</span></div></li>
+            <li class="llegada" data-p="B"><i class="n">B</i><div><b>Recepción · Clara</b><span>Saluda al usuario y responde por voz (Convai).</span></div></li>
+            <li class="llegada" data-p="C"><i class="n">C</i><div><b>Sala de espera</b><span>Sillones e información al paciente.</span></div></li>
+            <li class="llegada" data-p="D"><i class="n">D</i><div><b>Directorio</b><span>Las cinco acciones de simulación, junto al pasillo.</span></div></li>
+          </ul>
+          <p class="grupo">Salas de acciones de simulación</p>
+          <ul class="entradas">
+            <li data-p="01"><i class="n">01</i><div><b>Clasificación</b><span>Charola con residuos por separar.</span></div></li>
+            <li data-p="02"><i class="n">02</i><div><b>Esterilización</b><span>Autoclave con ciclo y área de reprocesamiento.</span></div></li>
+            <li data-p="03"><i class="n">03</i><div><b>Materiales</b><span>Gabinete estéril y repisa de insumos.</span></div></li>
+            <li data-p="04"><i class="n">04</i><div><b>Procedimientos</b><span>Sillón con paciente y lámpara operatoria.</span></div></li>
+            <li data-p="05"><i class="n">05</i><div><b>Radiografía</b><span>Sillón con paciente y brazo de rayos X.</span></div></li>
+            <li class="personal" data-p="06"><i class="n">06</i><div><b>Personal</b><span>Descanso y almacenamiento limpio.</span></div></li>
+          </ul>
+          <div class="hud cada-sala"><b>En cada sala:</b> manual de controles, dispensador de guantes, botes de pedal y contenedor de punzocortantes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="slides.js"></script>
+<script src="chrome.js"></script>
+<script src="slide.js"></script>
+<script src="anim.js"></script>
+<script>
+  /* Al pasar el cursor por un marcador o una entrada de la leyenda se resaltan ambos. */
+  (function () {
+    var todos = document.querySelectorAll('[data-p]');
+    function marcar(p, on) {
+      document.querySelectorAll('[data-p="' + p + '"]').forEach(function (el) { el.classList.toggle('activo', on); });
+    }
+    todos.forEach(function (el) {
+      el.addEventListener('mouseenter', function () { marcar(el.dataset.p, true); });
+      el.addEventListener('mouseleave', function () { marcar(el.dataset.p, false); });
+    });
+  })();
+</script>
+</body>
+</html>
