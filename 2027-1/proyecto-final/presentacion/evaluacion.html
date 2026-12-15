@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultorio Seguro — Evaluación con especialistas y estudiantes</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* Quién participó: fecha, especialistas y estudiantes en una franja. */
+  .quienes { display: grid; grid-template-columns: 200px 1fr 200px; gap: 12px; }
+  .quienes > div { border: 1px solid var(--linea); padding: 12px 18px; }
+  .quienes small { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); }
+  .quienes b { display: block; font-size: 22px; font-weight: 400; line-height: 1.25; margin-top: 3px; }
+  .quienes .fecha { background: var(--salvia); border-color: var(--salvia); color: #fff; }
+  .quienes .fecha small { color: var(--resalte); }
+
+  .procedimiento { font-size: 18px; line-height: 1.4; color: var(--tinta-suave); margin: 12px 0 16px; }
+
+  /* Observación → cambio realizado, una fila por punto. */
+  .cambios { display: flex; flex-direction: column; gap: 6px; }
+  .encabezado { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--salvia); }
+  .fila { display: grid; grid-template-columns: 380px 1fr; }
+  .fila .obs { display: flex; align-items: center; background: var(--resalte); padding: 9px 16px; font-size: 18.5px; line-height: 1.25; }
+  .fila .cambio { display: flex; align-items: center; border: 1px solid var(--linea); border-left: 0; padding: 9px 18px; font-size: 18px; line-height: 1.3; }
+  .fila .cambio::before { content: "→"; color: var(--salvia); font-weight: 700; margin-right: 12px; }
+
+  .veredicto { margin-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 14px 24px; }
+  .veredicto small { display: block; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--resalte); margin-bottom: 2px; }
+  .veredicto .nota { font-size: 15px; color: var(--resalte); text-align: right; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="scaler">
+  <div class="slide">
+    <div class="tarjeta">
+      <h2 class="titulo" style="margin-bottom:18px;">Evaluación con especialistas y estudiantes</h2>
+      <div class="quienes" data-cascada>
+        <div class="fecha"><small>Prueba</small><b>21 nov 2026</b></div>
+        <div><small>Especialistas en bioseguridad y RPBI</small><b>María del Carmen Roa Campos · David Yahutentzi Roa</b></div>
+        <div><small>Estudiantes</small><b>6 participantes</b></div>
+      </div>
+      <p class="procedimiento">Los especialistas explicaron cada caso y después los estudiantes realizaron las acciones de simulación. Las observaciones se atendieron en varias sesiones a partir del 23 de noviembre.</p>
+      <div class="cambios" data-cascada>
+        <div class="fila"><span class="encabezado">Observación</span><span class="encabezado">Cambio realizado</span></div>
+        <div class="fila"><div class="obs">Faltaban animaciones</div><div class="cambio">Seis controladores: autoclave, sillón con paciente, lámpara, brazo de rayos X, tapas de los botes y paneles «COMPLETADO».</div></div>
+        <div class="fila"><div class="obs">Objetos colocados al azar</div><div class="cambio">Instrumental, materiales y recipientes reacomodados según su uso; botes de pedal y contenedores de punzocortantes reales.</div></div>
+        <div class="fila"><div class="obs">Nadie recibía al usuario</div><div class="cambio">Clara lo saluda en la recepción y responde sus preguntas por voz (Convai).</div></div>
+        <div class="fila"><div class="obs">Sin sonidos de retroalimentación</div><div class="cambio">Tonos de acierto y error; impactos, tapas, grifos, autoclave y rayos X, sintetizados por código.</div></div>
+        <div class="fila"><div class="obs">Pocas partículas</div><div class="cambio">Destello al acertar, nube roja al rechazar, confeti al completar, polvo, vapor y agua.</div></div>
+      </div>
+      <div class="hud veredicto">
+        <div><small>Revisión final · sin más cambios</small>Útil en las <b>primeras etapas del aprendizaje</b>: mantiene los riesgos fuera del alcance de quien aprende y le da <b>confianza</b> antes de un consultorio real.</div>
+        <div class="nota">Evaluación cualitativa:<br>no mide el aprendizaje<br>con un instrumento.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="slides.js"></script>
+<script src="chrome.js"></script>
+<script src="slide.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
