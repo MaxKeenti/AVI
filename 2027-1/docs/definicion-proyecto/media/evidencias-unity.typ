@@ -3,7 +3,7 @@
 
 #show figure.caption: set par(leading: 0.5em)
 
-Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviembre y diciembre, por lo que todavía no muestran los botes de pedal, los pacientes en los sillones ni a Clara en la recepción. La distribución de la clínica no cambió desde entonces, así que siguen siendo válidas para ubicar cada espacio.
+Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviembre y diciembre, por lo que todavía no muestran los botes de pedal, los pacientes en los sillones ni a Clara en la recepción. La distribución de la clínica no cambió desde entonces, así que siguen siendo válidas para ubicar cada espacio. El mapa de la @mapa-clinica, en cambio, se renderizó el 14 de diciembre de 2026 y ya muestra estos elementos.
 
 #figure(
   image("unity-01-exterior.png", width: 88%),
@@ -29,7 +29,8 @@ Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviemb
 #pagebreak()
 
 // --- Mapa de la clínica ---
-// mapa-clinica.png es un recorte (x 360–1440, y 110–950) de unity-12-corte-superior.png.
+// mapa-clinica.jpg: corte superior renderizado el 14 de diciembre de 2026 con la cámara de
+// ClinicBuilder.Views (3600 × 2250), recortado a x 720–2880, y 220–1900.
 // Marcadores dibujados en Typst: centros de cada espacio (ClinicBuilder) proyectados
 // con la cámara de la captura, en porcentaje del recorte.
 #let mapa-ancho = 15.5cm
@@ -49,14 +50,14 @@ Las capturas se tomaron el 5 de octubre de 2026, antes de las mejoras de noviemb
 
 #let pines = (
   ("A", 77.6, 85.2, tinta, true),
-  ("B", 74.2, 54.2, tinta, true),
+  ("B", 77.3, 62.0, tinta, true),
   ("C", 60.0, 84.2, tinta, true),
-  ("D", 51.5, 62.6, tinta, true),
+  ("D", 55.4, 68.0, tinta, true),
   ("01", 41.2, 60.6, salvia, false),
   ("02", 62.6, 45.7, salvia, false),
   ("03", 29.9, 47.7, salvia, false),
-  ("04", 51.2, 32.9, salvia, false),
-  ("05", 18.6, 34.8, salvia, false),
+  ("04", 45.0, 30.5, salvia, false),
+  ("05", 21.0, 30.0, salvia, false),
   ("06", 39.9, 20.0, gris, false),
 )
 
@@ -72,7 +73,7 @@ Para ubicar de un vistazo lo que hay en cada espacio, la @mapa-clinica marca sob
 #block(breakable: false)[
   #figure(
     block(width: mapa-ancho, height: 840 * mapa-escala)[
-      #place(top + left, image("mapa-clinica.png", width: mapa-ancho))
+      #place(top + left, image("mapa-clinica.jpg", width: mapa-ancho))
       #for (t, x, y, color, redonda) in pines {
         place(
           top + left,
@@ -82,7 +83,7 @@ Para ubicar de un vistazo lo que hay en cada espacio, la @mapa-clinica marca sob
         )
       }
     ],
-    caption: [Mapa de la clínica sobre un recorte del corte superior. Los marcadores se agregan en este documento.],
+    caption: [Mapa de la clínica: corte superior renderizado en Unity el 14 de diciembre de 2026. Los marcadores se agregan en este documento.],
   ) <mapa-clinica>
 
   #set par(justify: false, leading: 0.45em)

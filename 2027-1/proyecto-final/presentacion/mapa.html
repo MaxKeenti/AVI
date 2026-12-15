@@ -14,12 +14,12 @@
   .pin {
     position: absolute; transform: translate(-50%, -50%);
     display: flex; align-items: center; justify-content: center;
-    min-width: 38px; height: 38px; padding: 0 7px;
-    font-size: 18px; font-style: normal; font-weight: 700; color: #fff; background: var(--salvia);
+    min-width: 32px; height: 32px; padding: 0 6px;
+    font-size: 16px; font-style: normal; font-weight: 700; color: #fff; background: var(--salvia);
     box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0, 0, 0, 0.35);
     transition: transform .15s, background .15s;
   }
-  .pin.llegada { border-radius: 50%; padding: 0; width: 38px; background: var(--tinta); }
+  .pin.llegada { border-radius: 50%; padding: 0; width: 32px; background: var(--tinta); }
   .pin.personal { background: #7d8a84; }
   .pin.activo { background: var(--dorado); color: var(--tinta); transform: translate(-50%, -50%) scale(1.18); z-index: 2; }
 
@@ -48,16 +48,16 @@
       <h2 class="titulo" style="margin-bottom:18px;">Mapa de la clínica: qué hay y dónde</h2>
       <div class="contenido">
         <div class="plano">
-          <img src="media/mapa-clinica.jpg" alt="Corte superior de la clínica en Unity: recepción al frente, pasillo central y salas a ambos lados.">
+          <img src="media/mapa-clinica.jpg" alt="Corte superior de la clínica en Unity: recepción con Clara al frente, pasillo central y salas a ambos lados, con pacientes en Procedimientos y Radiografía.">
           <span class="pin llegada" data-p="A" style="left:77.6%;top:85.2%">A</span>
-          <span class="pin llegada" data-p="B" style="left:74.2%;top:54.2%">B</span>
+          <span class="pin llegada" data-p="B" style="left:77.3%;top:62.0%">B</span>
           <span class="pin llegada" data-p="C" style="left:60.0%;top:84.2%">C</span>
-          <span class="pin llegada" data-p="D" style="left:51.5%;top:62.6%">D</span>
+          <span class="pin llegada" data-p="D" style="left:55.4%;top:68.0%">D</span>
           <span class="pin" data-p="01" style="left:41.2%;top:60.6%">01</span>
           <span class="pin" data-p="02" style="left:62.6%;top:45.7%">02</span>
           <span class="pin" data-p="03" style="left:29.9%;top:47.7%">03</span>
-          <span class="pin" data-p="04" style="left:51.2%;top:32.9%">04</span>
-          <span class="pin" data-p="05" style="left:18.6%;top:34.8%">05</span>
+          <span class="pin" data-p="04" style="left:45.0%;top:30.5%">04</span>
+          <span class="pin" data-p="05" style="left:21.0%;top:30.0%">05</span>
           <span class="pin personal" data-p="06" style="left:39.9%;top:20.0%">06</span>
         </div>
 
