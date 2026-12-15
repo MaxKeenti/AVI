@@ -11,3 +11,11 @@
 !Assets/**/*.obj
 !Packages/manifest.json
 !Packages/packages-lock.json
+
+# La plantilla de Visual Studio de la raíz ignora carpetas de compilación
+# (Debug/, Release/, build/) y *.rsp. Dentro de Assets son scripts y recursos
+# del SDK de Convai, así que se vuelven a incluir.
+!Assets/**/[Dd]ebug/
+!Assets/**/[Rr]elease/
+!Assets/**/[Bb]uild/
+!Assets/**/*.rsp
