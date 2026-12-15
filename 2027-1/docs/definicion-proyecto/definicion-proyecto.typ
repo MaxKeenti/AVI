@@ -177,9 +177,15 @@ La simulación 3D permite crear espacios virtuales que copian situaciones o luga
 
 En este caso, se va a usar la simulación para mostrar un consultorio, el usuario podrá caminar por el consultorio y ver elementos como mesa de operación, el instrumental, el mobiliario y las diferentes estaciones para dejar los residuos, la intención no es solo que memorice qué residuo va en cada recipiente, también se busca que lo vea dentro del espacio donde normalmente trabajaría.
 
-== Especialista de referencia
+== Especialistas de referencia
 
-Para hacer bien el proyecto, se va a tomar en cuenta el conocimiento de un profesional con experiencia en bioseguridad y manejo de Residuos Peligrosos Biológico-Infecciosos, su participación va a servir para comprobar que la distribución del consultorio y las situaciones que se muestran en el simulador se parezcan a un entorno odontológico real.
+Para hacer bien el proyecto, se toma en cuenta el conocimiento de dos especialistas con experiencia en bioseguridad y manejo de Residuos Peligrosos Biológico-Infecciosos:
+
+- *María del Carmen Roa Campos*
+
+- *David Yahutentzi Roa*
+
+Su participación sirve para comprobar que la distribución del consultorio y las situaciones que se muestran en el simulador se parezcan a un entorno odontológico real, además, acompañaron la evaluación del prototipo con estudiantes y revisaron la versión final.
 
 También se usará la *NOM-087-ECOL-SSA1-2002* como base para todo lo que tenga que ver con la clasificación y manejo de los residuos.
 
@@ -281,8 +287,6 @@ El ejercicio aplica casos concretos y no equipara todo material usado con un RPB
 
 - Agujas y hojas de bisturí usadas: recipiente rígido rojo para punzocortantes.
 
-- Pieza extraída sin conservador ni amalgama en el caso simulado: patológico sólido, bolsa amarilla. Esta aplicación del apartado 4.3.1 requiere revisión del especialista del proyecto.
-
 - Envolturas limpias y barreras con saliva sin sangre: destino común solamente bajo las condiciones descritas por cada caso; se excluyen los supuestos infecciosos especiales y los riesgos químicos.
 
 La separación y el envasado se basan en los apartados 4 y 6.2 y la tabla 2 de la norma @semarnat2003clasificacion.
@@ -356,7 +360,7 @@ Estos recuentos describen la escena; la aprobación de sus recorridos e interacc
 
 === Realismo de la simulación
 
-Para que el consultorio se sienta como un lugar real, la clínica responde a lo que hace el usuario. Los efectos se agregan al iniciar Play desde `Scripts/Runtime/Simulacion/`, sin modificar la escena guardada:
+Para que el consultorio se sienta como un lugar real, la clínica responde a lo que hace el usuario. Varios de estos efectos se agregaron a partir de las observaciones de la evaluación con especialistas y estudiantes. Los efectos se agregan al iniciar Play desde `Scripts/Runtime/Simulacion/`, sin modificar la escena guardada:
 
 - *Física:* cada material tiene un `Rigidbody` con masa, fricción y rebote propios, por ejemplo, la gasa cae blanda y el vaso rebota. Con G se suelta o se lanza el objeto sostenido, que choca con mesas y piso, levanta polvo y suena según el impacto. Soltar un punzocortante cuenta como incidente, resta 5 puntos y el objeto se recoge con pinzas.
 
@@ -429,9 +433,49 @@ Los registros `Capturas/REVISION.md`, `ENTREGA.md`, `Verificacion/pruebas-playmo
 
 #include "media/evidencias-unity.typ"
 
+== Evaluación con especialistas y estudiantes
+
+=== Participantes y procedimiento
+
+El 21 de noviembre de 2026, el prototipo se evaluó con los especialistas de referencia, *María del Carmen Roa Campos* y *David Yahutentzi Roa*, y con un grupo de *seis estudiantes*. Primero, los especialistas explicaron a los estudiantes cómo se manejan los residuos en cada caso; después, los estudiantes usaron el simulador y realizaron las distintas acciones de simulación con teclado y ratón. Al terminar, los participantes compartieron sus observaciones.
+
+=== Observaciones y cambios realizados
+
+Las observaciones se resumen en cinco puntos, que se atendieron en varias sesiones de trabajo a partir del 23 de noviembre de 2026:
+
+#block[
+  #set par(justify: false, leading: .65em)
+  #table(
+    columns: (1fr, 1.6fr),
+    inset: 7pt,
+    align: left,
+    table.header([*Observación*], [*Cambio realizado*]),
+    [Faltaban animaciones.],
+    [Seis controladores de animación: autoclave con bandeja y puerta, sillón que se reclina con el paciente, lámpara, brazo de rayos X, tapas de los botes de pedal y paneles de paso que muestran «COMPLETADO».],
+
+    [Varios objetos parecían colocados al azar.],
+    [Se reacomodaron el instrumental, los materiales y los recipientes según su uso en cada sala, y se cambiaron las cajas por botes de pedal y contenedores de punzocortantes reales.],
+
+    [Nadie recibía al usuario al entrar, por lo que no se sabía qué hacer hasta llegar a la primera sala.],
+    [Clara, un personaje creado con `Convai`, recibe al usuario en la recepción, lo saluda y responde sus preguntas por voz.],
+
+    [No había sonidos de retroalimentación.],
+    [Tonos distintos para acierto y error, y sonidos de impactos, tapas, grifos, autoclave y toma de rayos X, sintetizados por código.],
+
+    [No había suficientes partículas para mostrar si algo ocurrió o no.],
+    [Destello al acertar, nube roja al rechazar, confeti al completar la sala, polvo al caer un objeto, vapor del autoclave y agua en los grifos.],
+  )
+]
+
+=== Revisión final
+
+La versión final se presentó a los especialistas, quienes no propusieron más cambios. Señalaron que el simulador es útil en las *primeras etapas del aprendizaje*, porque mantiene los riesgos completamente fuera del alcance de quien aprende y le da *confianza* antes de enfrentarse a un consultorio real.
+
+Esta evaluación es cualitativa: recoge la opinión de los participantes, pero no mide con un instrumento cuánto mejoró su conocimiento.
+
 == Límites del simulador
 
-La aplicación representa decisiones de separación y manejo inicial; no reproduce una extracción, una esterilización validada o un estudio radiográfico real. Quedan fuera de alcance la certificación de instalaciones, dosimetría, transporte y disposición final. El contenido debe ser revisado por el profesional de referencia antes de utilizarse como capacitación clínica formal.
+La aplicación representa decisiones de separación y manejo inicial; no reproduce una extracción, una esterilización validada o un estudio radiográfico real. Quedan fuera de alcance la certificación de instalaciones, dosimetría, transporte y disposición final. De acuerdo con los especialistas, el simulador es un apoyo para las primeras etapas del aprendizaje y no sustituye la práctica supervisada en un consultorio real.
 
 El simulador está orientado al escritorio. La exportación a Android y la realidad aumentada requieren su propia implementación y verificación; no se declaran completas. La conversación con Clara depende de un servicio externo y de la conexión a internet, por lo que su disponibilidad no está garantizada.
 
@@ -457,15 +501,17 @@ Los objetivos específicos se atendieron de la siguiente manera:
 
 Estos resultados se comprobaron con pruebas automatizadas: la última ejecución reúne 31 pruebas de PlayMode aprobadas que recorren la clínica completa, resuelven las cinco acciones de simulación y verifican los efectos de física, manipulación y animación. Las pruebas confirman que el simulador *funciona* como se diseñó, pero no miden cuánto *aprenden* los usuarios.
 
-Por eso, la hipótesis queda planteada pero todavía no comprobada. El marco teórico respalda que un entorno seguro, con práctica repetible y retroalimentación inmediata, favorece el aprendizaje @issenberg2005features, y el simulador reúne esas características; sin embargo, para confirmar que los usuarios entienden mejor el manejo de los residuos haría falta una evaluación con estudiantes, por ejemplo, comparar sus resultados antes y después de usar el simulador.
+Para eso fue importante la evaluación con los especialistas, María del Carmen Roa Campos y David Yahutentzi Roa, y con seis estudiantes. Sus observaciones mostraron que un simulador correcto en su contenido todavía puede ser difícil de usar: sin animaciones, sonidos ni partículas, el usuario no tenía claro si sus acciones habían tenido efecto, y sin alguien que lo recibiera no sabía por dónde empezar. Atender estas observaciones confirmó lo que plantea el marco teórico sobre la retroalimentación @hattie2007power: no basta con un mensaje en pantalla, la respuesta del entorno también debe verse y escucharse.
+
+En cuanto a la hipótesis, la evaluación la respalda de forma cualitativa. Los especialistas no propusieron más cambios a la versión final y consideraron que el simulador es útil en las primeras etapas del aprendizaje, porque mantiene los riesgos fuera del alcance de quien aprende y le da confianza, lo que coincide con lo que el marco teórico atribuye a un entorno seguro con práctica repetible y retroalimentación inmediata @issenberg2005features. Sin embargo, para comprobarla por completo haría falta medir el aprendizaje, por ejemplo, comparando los resultados de los estudiantes antes y después de usar el simulador con un grupo más amplio.
 
 Durante el desarrollo también se confirmó que la representación visual y la exactitud del contenido son cosas distintas. Un modelo con licencia válida o una escena con buena iluminación no garantizan fidelidad clínica, por eso el documento registra la procedencia de cada recurso, distingue lo que se comprobó de lo que no y limita los casos a situaciones concretas sustentadas en la *NOM-087-ECOL-SSA1-2002* y la *NOM-013-SSA2-2015*.
 
 Como trabajo futuro se proponen los siguientes pasos:
 
-- Revisar los casos con el especialista de referencia antes de usar el simulador en una capacitación formal.
+- Medir el aprendizaje con un instrumento de evaluación antes y después de usar el simulador, con un grupo de estudiantes más amplio.
 
-- Evaluar el aprendizaje con usuarios reales y realizar una caminata manual completa con teclado y ratón.
+- Realizar una caminata manual completa con teclado y ratón por todas las salas y probar a Clara con distintas condiciones de conexión.
 
 - Medir el rendimiento en otros equipos y revisar la accesibilidad con distintos dispositivos.
 
